@@ -1,0 +1,115 @@
+// ============================================
+// LERNAPP - Fächer-Registry
+// ============================================
+
+const MC_KEY = 'mc';
+
+function isRealschule(grade) {
+    return typeof grade === 'string' && grade.endsWith('r');
+}
+
+let currentSubject = 'eng_6r';
+let currentSubjectData = null;
+
+const subjectRegistry = {
+    eng_6r: { grade: '6r', key: 'eng_6r', name: 'Englisch', abbr: 'EN', path: 'eng_6r', icon: '🇬🇧', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    math_6r: { grade: '6r', key: 'math_6r', name: 'Mathematik', abbr: 'MA', path: 'math_6r', icon: '🔢', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    de_6r: { grade: '6r', key: 'de_6r', name: 'Deutsch', abbr: 'DE', path: 'de_6r', icon: '📚', color: '#ec4899',
+        bg: 'url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    hist_6r: { grade: '6r', key: 'hist_6r', name: 'Geschichte', abbr: 'GS', path: 'hist_6r', icon: '🏺', color: '#f59e0b',
+        bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    geo_6r: { grade: '6r', key: 'geo_6r', name: 'Geographie', abbr: 'GE', path: 'geo_6r', icon: '🌍', color: '#22c55e',
+        bg: 'url("https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    aw: { grade: 'aw', key: 'aw', name: 'Allgemeinwissen', abbr: 'AW', path: 'aw', icon: '🧠', color: '#8b5cf6',
+        bg: 'url("https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {}, excludeFromStats: true, excludeFromMinecraft: true },
+    mc: { grade: 'r', key: MC_KEY, name: 'Minecraft', abbr: 'MC', path: 'mc', icon: '⛏️', color: '#4e7d1d',
+        bg: 'url("https://images.unsplash.com/photo-1622015663319-e97e697503ee?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    eng_7r: { grade: '7r', key: 'eng_7r', name: 'Englisch', abbr: 'EN', path: 'eng_7r', icon: '🇬🇧', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    math_7r: { grade: '7r', key: 'math_7r', name: 'Mathematik', abbr: 'MA', path: 'math_7r', icon: '🔢', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    de_7r: { grade: '7r', key: 'de_7r', name: 'Deutsch', abbr: 'DE', path: 'de_7r', icon: '📚', color: '#ec4899',
+        bg: 'url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    hist_7r: { grade: '7r', key: 'hist_7r', name: 'Geschichte', abbr: 'GS', path: 'hist_7r', icon: '🏺', color: '#f59e0b',
+        bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    geo_7r: { grade: '7r', key: 'geo_7r', name: 'Geographie', abbr: 'GE', path: 'geo_7r', icon: '🌍', color: '#22c55e',
+        bg: 'url("https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    phys_7r: { grade: '7r', key: 'phys_7r', name: 'Physik', abbr: 'PH', path: 'phys_7r', icon: '⚛️', color: '#6366f1',
+        bg: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    bio_7r: { grade: '7r', key: 'bio_7r', name: 'Biologie', abbr: 'BI', path: 'bio_7r', icon: '🧬', color: '#10b981',
+        bg: 'url("https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    eng_9g: { grade: '9g', key: 'eng_9g', name: 'Englisch', abbr: 'EN', path: 'eng_9g', icon: '🇬🇧', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    math_9g: { grade: '9g', key: 'math_9g', name: 'Mathematik', abbr: 'MA', path: 'math_9g', icon: '🔢', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    de_9g: { grade: '9g', key: 'de_9g', name: 'Deutsch', abbr: 'DE', path: 'de_9g', icon: '📚', color: '#ec4899',
+        bg: 'url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    phys_9g: { grade: '9g', key: 'phys_9g', name: 'Physik', abbr: 'PH', path: 'phys_9g', icon: '⚛️', color: '#6366f1',
+        bg: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    bio_9g: { grade: '9g', key: 'bio_9g', name: 'Biologie', abbr: 'BI', path: 'bio_9g', icon: '🧬', color: '#10b981',
+        bg: 'url("https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    chem_9g: { grade: '9g', key: 'chem_9g', name: 'Chemie', abbr: 'CH', path: 'chem_9g', icon: '🧪', color: '#8b5cf6',
+        bg: 'url("https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    hist_9g: { grade: '9g', key: 'hist_9g', name: 'Geschichte', abbr: 'GS', path: 'hist_9g', icon: '🏺', color: '#f59e0b',
+        bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    geo_9g: { grade: '9g', key: 'geo_9g', name: 'Geographie', abbr: 'GE', path: 'geo_9g', icon: '🌍', color: '#22c55e',
+        bg: 'url("https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    lat_9g: { grade: '9g', key: 'lat_9g', name: 'Latein', abbr: 'LA', path: 'lat_9g', icon: '🏛️', color: '#f59e0b',
+        bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    phys_8g: { grade: '8g', key: 'phys_8g', name: 'Physik', abbr: 'PH', path: 'phys_8g', icon: '⚛️', color: '#6366f1',
+        bg: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    eng_8g: { grade: '8g', key: 'eng_8g', name: 'Englisch', abbr: 'EN', path: 'eng_8g', icon: '🇬🇧', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    math_8g: { grade: '8g', key: 'math_8g', name: 'Mathematik', abbr: 'MA', path: 'math_8g', icon: '🔢', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    bio_8g: { grade: '8g', key: 'bio_8g', name: 'Biologie', abbr: 'BI', path: 'bio_8g', icon: '🧬', color: '#10b981',
+        bg: 'url("https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    lat_8g: { grade: '8g', key: 'lat_8g', name: 'Latein', abbr: 'LA', path: 'lat_8g', icon: '🏛️', color: '#f59e0b',
+        bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} }
+};
+
+function getSubjectQuestionCount(subject) {
+    let count = 0;
+    const indexData = subject.data || (subject.path ? window['__subjectData_' + subject.path + '_index'] : null);
+    if (indexData && indexData.questionCounts) {
+        Object.values(indexData.questionCounts).forEach(num => {
+            if (typeof num === 'number' && num > 0) count += num;
+        });
+    }
+    if (count === 0 && subject.questionsCache) {
+        Object.values(subject.questionsCache).forEach(list => {
+            if (Array.isArray(list)) count += list.length;
+        });
+    }
+    return count;
+}
