@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lernapp-v4'; // 7r + 9g hinzugefuegt
+const CACHE_NAME = 'lernapp-v5'; // Modulare Architektur (js/*.js)
 
 // Kern-Assets, die immer gecacht werden
 const CORE_ASSETS = [
