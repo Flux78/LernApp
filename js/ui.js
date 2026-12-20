@@ -47,26 +47,98 @@ function applyTheme() {
     if (btn) btn.textContent = state.darkMode ? '☀️' : '🌙';
 }
 
-function renderGradeSelector() {
-    const container = document.getElementById('grade-selector');
-    Object.entries(gradeRegistry).forEach(([key, grade]) => {
+function renderSchoolSelector() {
+    const container = document.getElementById('school-selector');
+    const createSubjectButton = (key, subject, grade, menu) => {
         const button = document.createElement('button');
-        button.id = `grade-${key}`;
+        button.type = 'button';
         button.className = 'subject-btn';
-        button.setAttribute('role', 'radio');
-        button.textContent = grade.label;
-        button.onclick = () => changeGrade(key);
-        container.appendChild(button);
+        button.dataset.subject = key;
+        button.dataset.grade = grade;
+        button.textContent = `${subject.icon} ${subject.name}`;
+        if (menu) button.setAttribute('aria-label', `${button.textContent}, ${gradeRegistry[grade].label}`);
+        button.onclick = () => {
+            if (key === MC_KEY && !getMinecraftStatus({ unlockQuestions: false }).unlocked) {
+                alert('Beantworte zuerst mindestens 10 Fragen in einem Realschulfach, um Minecraft freizuschalten.');
+                return;
+            }
+            if (menu) {
+                menu.open = false;
+                menu.querySelector('summary').focus();
+            }
+            const targetGrade = key === MC_KEY && isRealschule(state.grade) ? state.grade : grade;
+            switchSubject(key, targetGrade);
+        };
+        return button;
+    };
+
+    Object.entries(schoolRegistry).forEach(([school, label]) => {
+        const menu = document.createElement('details');
+        menu.className = 'school-menu';
+        menu.name = 'school-selector';
+        menu.dataset.school = school;
+
+        const toggle = document.createElement('summary');
+        toggle.className = 'subject-btn';
+        toggle.textContent = label;
+        menu.appendChild(toggle);
+
+        const choices = document.createElement('div');
+        choices.className = 'school-choices';
+        Object.entries(gradeRegistry).filter(([, grade]) => grade.school === school).forEach(([grade, info]) => {
+            const group = document.createElement('fieldset');
+            const title = document.createElement('legend');
+            title.textContent = info.label;
+            group.appendChild(title);
+            Object.entries(subjectRegistry).filter(([, subject]) => subject.grade === grade).forEach(([key, subject]) => {
+                group.appendChild(createSubjectButton(key, subject, grade, menu));
+            });
+            choices.appendChild(group);
+        });
+
+        menu.appendChild(choices);
+        menu.addEventListener('toggle', () => {
+            if (menu.open) updateSchoolSelector();
+        });
+        menu.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.open) {
+                menu.open = false;
+                toggle.focus();
+            }
+        });
+        menu.addEventListener('focusout', event => {
+            if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+        });
+        container.appendChild(menu);
+    });
+
+    const firstRealschuleGrade = Object.keys(gradeRegistry).find(isRealschule);
+    if (firstRealschuleGrade) {
+        container.appendChild(createSubjectButton(MC_KEY, subjectRegistry[MC_KEY], firstRealschuleGrade));
+    }
+    container.appendChild(createSubjectButton('aw', subjectRegistry.aw, 'aw'));
+    document.addEventListener('click', event => {
+        const openMenu = container.querySelector('details[open]');
+        if (openMenu && !openMenu.contains(event.target)) openMenu.open = false;
     });
 }
 
-function updateGradeUI() {
-    document.querySelectorAll('#grade-selector button').forEach(btn => {
-        const isActive = btn.id === `grade-${state.grade}`;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-checked', isActive);
+function updateSchoolSelector() {
+    const school = currentSubject === MC_KEY ? null : gradeRegistry[state.grade].school;
+    document.querySelectorAll('#school-selector details').forEach(menu => {
+        menu.querySelector('summary').classList.toggle('active', menu.dataset.school === school);
     });
-    updateTabVisibility();
+    const minecraftUnlocked = getMinecraftStatus({ unlockQuestions: false }).unlocked;
+    document.querySelectorAll('#school-selector button').forEach(button => {
+        const active = button.dataset.subject === currentSubject;
+        button.classList.toggle('active', active);
+        if (active) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+
+        if (button.dataset.subject === MC_KEY) {
+            button.textContent = minecraftUnlocked ? '⛏️ Minecraft' : '🔒 Minecraft (gesperrt)';
+        }
+    });
 }
 
 function updateTabVisibility() {
@@ -82,47 +154,6 @@ function updateTabVisibility() {
     }
 }
 
-function renderSubjectSelector() {
-    const container = document.getElementById('subject-selector');
-    if (!container) return;
-
-    container.innerHTML = '';
-    Object.entries(subjectRegistry).forEach(([key, subject]) => {
-        const isMC = key === MC_KEY;
-        const isAW = subject.grade === 'aw';
-        const isCrossGrade = (isMC && isRealschule(state.grade)) || isAW;
-        if (subject.grade !== state.grade && !isCrossGrade) return;
-
-        const isLocked = isMC && !getMinecraftStatus().unlocked;
-
-        const btn = document.createElement('button');
-        btn.className = isMC ? 'subject-btn minecraft-btn-style' : 'subject-btn';
-
-        if (isLocked) {
-            btn.style.opacity = '0.5';
-            btn.style.filter = 'grayscale(1)';
-            btn.innerHTML = '🔒 Minecraft';
-            btn.title = "Beantworte erst 10 Fragen in einem anderen Fach!";
-            btn.onclick = () => alert("Lerne erst fleißig in den anderen Fächern! Sobald du 10 Fragen in einem Fach beantwortet hast, wird Minecraft freigeschaltet.");
-            container.appendChild(btn);
-            return;
-        }
-
-        btn.dataset.subject = key;
-        if (key === currentSubject) {
-            btn.classList.add('active');
-            if (!isMC) btn.style.backgroundColor = subject.color;
-            btn.style.color = 'white';
-        }
-
-        btn.innerHTML = `${subject.icon} ${subject.name}`;
-        btn.style.borderColor = subject.color;
-        btn.onclick = () => switchSubject(key);
-        btn.setAttribute('aria-label', `Fach wechseln zu ${subject.name}`);
-        container.appendChild(btn);
-    });
-}
-
 function updateSubjectUI() {
     if (!currentSubjectData) return;
 
@@ -132,17 +163,6 @@ function updateSubjectUI() {
     const gradeLabel = gradeRegistry[state.grade].shortLabel;
     document.getElementById('app-title').textContent = `🎓 ${cleanName} ${gradeLabel} Master`;
     document.title = `${cleanName} (${gradeLabel}) - LernApp`;
-
-    document.querySelectorAll('#subject-selector .subject-btn').forEach(btn => {
-        btn.classList.remove('active');
-        btn.style.backgroundColor = '';
-        btn.style.color = '';
-        if (btn.dataset.subject === currentSubject) {
-            btn.classList.add('active');
-            btn.style.backgroundColor = currentSubjectData.color;
-            btn.style.color = 'white';
-        }
-    });
 
     document.documentElement.style.setProperty('--primary-color', currentSubjectData.color);
     const bg = subjectRegistry[currentSubject]?.bg || 'none';
@@ -200,9 +220,6 @@ function injectMobileStyles() {
             .option-btn { padding: 16px 12px !important; font-size: 1rem !important; min-height: 55px; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; }
             #options-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
             #question-text { font-size: 1.2rem !important; line-height: 1.4 !important; }
-            #subject-selector { display: flex !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; gap: 8px !important; padding: 5px 0 10px 0 !important; justify-content: flex-start !important; scrollbar-width: none; }
-            #subject-selector::-webkit-scrollbar { display: none; }
-            .subject-btn { flex: 0 0 auto !important; white-space: nowrap !important; font-size: 0.9rem !important; }
             .stat-card { padding: 12px !important; }
             .feedback-area { padding: 15px !important; }
         }

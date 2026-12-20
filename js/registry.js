@@ -4,6 +4,11 @@
 
 const MC_KEY = 'mc';
 
+const schoolRegistry = {
+    realschule: 'Realschule',
+    gymnasium: 'Gymnasium'
+};
+
 const gradeRegistry = {
     '6r': { label: '6. Klasse Realschule', shortLabel: '6R', school: 'realschule' },
     '7r': { label: '7. Klasse Realschule', shortLabel: '7R', school: 'realschule' },

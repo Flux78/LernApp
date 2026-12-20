@@ -5,13 +5,9 @@
 
 // ======================= FACH-UMSCHALTUNG =======================
 
-async function changeGrade(grade) {
-    const firstSubject = Object.keys(subjectRegistry).find(key => subjectRegistry[key].grade === grade);
-    if (Object.hasOwn(gradeRegistry, grade) && firstSubject) await switchSubject(firstSubject);
-}
-
-async function switchSubject(subjectKey) {
-    if (!subjectRegistry[subjectKey]) {
+async function switchSubject(subjectKey, grade = subjectKey === MC_KEY ? state.grade : subjectRegistry[subjectKey]?.grade) {
+    if (!Object.hasOwn(subjectRegistry, subjectKey) || !Object.hasOwn(gradeRegistry, grade)
+        || (subjectKey === MC_KEY && !isRealschule(grade))) {
         console.error("Fach nicht in Registry:", subjectKey);
         return;
     }
@@ -24,16 +20,16 @@ async function switchSubject(subjectKey) {
     clearTimeout(hintTimer);
 
     localStorage.setItem('lernapp_currentSubject', currentSubject);
-    if (subjectKey !== MC_KEY) localStorage.setItem('lernapp_grade', subjectRegistry[subjectKey].grade);
+    localStorage.setItem('lernapp_grade', grade);
 
     const loading = loadState();
     const activeState = state;
     await loading;
     if (activeState !== state) return;
 
-    renderSubjectSelector();
     updateSubjectUI();
-    updateGradeUI();
+    updateSchoolSelector();
+    updateTabVisibility();
     updateStatsBar();
     updateSettingsUI();
     showPanel('dashboard');
@@ -432,10 +428,9 @@ async function init() {
     }
     injectMobileStyles();
 
-    renderGradeSelector();
-    renderSubjectSelector();
+    renderSchoolSelector();
     updateSubjectUI();
-    updateGradeUI();
+    updateSchoolSelector();
     updateTabVisibility();
     updateStatsBar();
     renderDashboard();

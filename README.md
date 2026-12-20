@@ -65,7 +65,7 @@ Die Anwendung ist eine reine **Single-Page-Application (SPA)**:
 ### Fragen und Klassenstufen pflegen
 
 - Jede Frage unter `subjects/` hat eine feste `id` innerhalb ihrer Kategorie. Neue Fragen bekommen eine neue Nummer (`q1`, `q2`, …); bestehende IDs beim Umsortieren beibehalten und gelöschte IDs nicht wiederverwenden. Nach Änderungen die `questionCounts` im Fachindex aktualisieren.
-- Klassenstufen stehen in `gradeRegistry` in `js/registry.js`. Die Auswahl wird daraus erzeugt; Fächer werden dort in `subjectRegistry` ihrer Stufe zugeordnet.
+- Schulformen und Klassenstufen stehen in `schoolRegistry` und `gradeRegistry` in `js/registry.js`. Die Schulform-Menüs gruppieren die Fächer aus `subjectRegistry` nach Jahrgangsstufe.
 - Wenn sich die App-Dateien ändern, die Cache-Version in `sw.js` erhöhen. Neue Skripte aus `index.html` auch in die Offline-Liste aufnehmen.
 
 ## 📖 Deployment auf GitHub Pages
