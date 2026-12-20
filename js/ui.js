@@ -169,6 +169,7 @@ function updateSubjectUI() {
     if (!currentSubjectData) return;
 
     document.body.classList.toggle('minecraft-mode', currentSubject === MC_KEY);
+    document.body.classList.toggle('math-basics', currentSubject === MATH_BASICS_KEY);
 
     const cleanName = currentSubjectData.name.replace(/\s*\(\d+[a-zA-Z]\)/, '');
     const gradeLabel = gradeRegistry[state.grade].shortLabel;

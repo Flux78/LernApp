@@ -136,7 +136,7 @@ Die Üben-Ansicht startet ein gemischtes Quiz über „Jetzt üben“ oder ein T
   - Ermöglicht eine ausgewogene Abfrage: schwere Fragen öfter, leichte seltener aber regelmäßig zur Motivationserhaltung
 - **Minecraft-Belohnung:** Der Zugang wird nach mindestens zehn beantworteten Fragen in einem Realschulfach freigeschaltet. Die Zahl der verfügbaren Bonusfragen richtet sich nach den beantworteten Fragen in Realschulfächern und dem Verhältnis der Fragenbestände.
 - **Latein-Auffrischung:** Der gemischte Modus lädt alle Lateinkategorien. Die Themenkarten tragen die ursprüngliche Klassenstufe und laden jeweils nur die ausgewählte Kategorie.
-- **Mathe-Grundwissen:** Der Bereich nutzt eigene Aufgaben aus `subjects/math_basics/`. Der gemischte Modus umfasst alle fünf Themen; der Lernfortschritt liegt separat unter `lernapp_math_basics`.
+- **Mathe-Grundwissen:** Der Bereich nutzt eigene Aufgaben aus `subjects/math_basics/`. Der gemischte Modus umfasst alle fünf Themen; der Lernfortschritt liegt separat unter `lernapp_math_basics`. Der Karopapier-Hintergrund wird in `index.html` per CSS gezeichnet und benötigt keine externe Bilddatei.
 - **Schulform-Menüs:** Realschule (6R, 7R, 8R) und Gymnasium (8G, 9G, 10G) gruppieren ihre Fächer nach Klassenstufe. Minecraft, Latein-Auffrischung, Mathe-Grundwissen und Allgemeinwissen stehen daneben in der Hauptauswahl.
 - **Textaufgaben-Mastery:** Ein dediziertes System zur Förderung der Lesekompetenz in MINT-Fächern. Es nutzt spezialisierte Sub-Modi:
     - *Text Surgeon:* Filtert "Rauschen" (irrelevante Story-Infos) aus Aufgaben.
