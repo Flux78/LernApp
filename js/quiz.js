@@ -7,50 +7,32 @@ let answered = false;
 let hintTimer = null;
 
 async function startCategorySession(categoryKey) {
-    const registry = subjectRegistry[currentSubject];
-
-    if (!registry.questionsCache[categoryKey]) {
-        showQuestionLoading();
-        try {
-            const scriptPath = `./subjects/${registry.path}/${categoryKey}.js`;
-            const varName = `__subjectData_${registry.path}_${categoryKey}`;
-            await loadScript(scriptPath);
-            registry.questionsCache[categoryKey] = window[varName];
-        } catch (e) {
-            console.error(`Fehler beim Laden der Kategorie "${categoryKey}":`, e);
-            alert('Diese Kategorie konnte nicht geladen werden.');
-            return;
-        }
-    }
-
-    state.currentCategory = categoryKey;
-    state.sessionCount = 0;
-    showPanel('learn');
-    nextQuestion();
+    await startQuizSession(categoryKey, null);
 }
 
 async function startMixedSession() {
+    await startQuizSession(null, null);
+}
+
+async function startQuizSession(category, difficulty) {
+    const activeState = state;
     const registry = subjectRegistry[currentSubject];
-    const categoryKeys = Object.keys(registry.data.categories);
-
-    const missingCategories = categoryKeys.filter(k => !registry.questionsCache[k]);
-
-    if (missingCategories.length > 0) {
+    const categories = category && currentSubject !== MC_KEY ? [category] : Object.keys(registry.data.categories);
+    if (categories.some(key => !registry.questionsCache[key])) {
         showQuestionLoading();
         try {
-            await Promise.all(missingCategories.map(catKey => {
-                const varName = `__subjectData_${registry.path}_${catKey}`;
-                return loadScript(`./subjects/${registry.path}/${catKey}.js`)
-                    .then(() => { registry.questionsCache[catKey] = window[varName]; });
-            }));
+            await Promise.all(categories.map(key => loadCategoryQuestions(registry, key)));
         } catch (e) {
-            console.error('Fehler beim Laden der Kategorien für gemischten Modus:', e);
-            alert('Einige Kategorien konnten nicht geladen werden.');
+            console.error('Fehler beim Laden von Quizfragen:', e);
+            if (state === activeState) alert('Die Quizfragen konnten nicht geladen werden.');
             return;
         }
     }
 
-    state.currentCategory = null;
+    if (state !== activeState) return;
+    if (currentSubject === MC_KEY) getMinecraftStatus();
+    state.currentCategory = category;
+    state.difficultyFilter = difficulty;
     state.sessionCount = 0;
     showPanel('learn');
     nextQuestion();
@@ -65,12 +47,8 @@ function endSession() {
     saveState();
 }
 
-function startDifficultySession(diff) {
-    state.currentCategory = null;
-    state.difficultyFilter = diff;
-    state.sessionCount = 0;
-    showPanel('learn');
-    nextQuestion();
+async function startDifficultySession(diff) {
+    await startQuizSession(null, diff);
 }
 
 function skipQuestion() {
@@ -105,21 +83,21 @@ function nextQuestion() {
     if (state.currentCategory) {
         const questions = registry.questionsCache[state.currentCategory];
         if (questions && questions.length > 0) {
-            questions.forEach((q, idx) => {
-                pool.push({ category: state.currentCategory, index: idx, data: q });
+            questions.forEach(q => {
+                pool.push({ category: state.currentCategory, data: q });
             });
         }
     } else {
         Object.entries(registry.questionsCache || {}).forEach(([catKey, questions]) => {
-            questions.forEach((q, idx) => {
-                pool.push({ category: catKey, index: idx, data: q });
+            questions.forEach(q => {
+                pool.push({ category: catKey, data: q });
             });
         });
     }
 
     if (currentSubject === MC_KEY) {
-        const unlockedIDs = state.unlockedIndices || [];
-        pool = pool.filter(q => unlockedIDs.includes(`${q.category}:${q.index}`));
+        const unlockedIDs = new Set(state.unlockedQuestionIds);
+        pool = pool.filter(q => unlockedIDs.has(`${q.category}:${q.data.id}`));
 
         if (pool.length === 0) {
             alert("Du hast noch keine Fragen für Minecraft freigeschaltet. Lerne erst in den anderen Fächern weiter!");
@@ -132,7 +110,7 @@ function nextQuestion() {
 
     if (state.difficultyFilter) {
         const filteredPool = pool.filter(q => {
-            const stats = state.questionStats[q.category]?.[q.index] || { correct: 0, total: 0 };
+            const stats = getQuestionStats(q.category, q.data);
             const diff = stats.difficulty ?? 1.0;
 
             switch (state.difficultyFilter) {
@@ -155,7 +133,7 @@ function nextQuestion() {
     if (state.smartMode) {
         let weightedPool = [];
         pool.forEach(q => {
-            const stats = state.questionStats[q.category]?.[q.index] || { correct: 0, total: 0 };
+            const stats = getQuestionStats(q.category, q.data);
             const diff = stats.difficulty ?? 1.0;
 
             let weight = diff <= 0.0 ? 1
@@ -309,7 +287,7 @@ function renderQuestionByMode(data, mode) {
 }
 
 function checkAnswer(el, selected, correct) {
-    if (answered) return;
+    if (answered || !currentQuestion) return;
     answered = true;
     clearTimeout(hintTimer);
 
@@ -324,19 +302,17 @@ function checkAnswer(el, selected, correct) {
 
     state.total++;
 
-    const registry = subjectRegistry[currentSubject];
-    const qStats = registry.questionsCache[currentQuestion.category][currentQuestion.index].stats;
-    if (qStats) {
-        qStats.total++;
-        if (isCorrect) qStats.correct++;
-        if (isCorrect) {
-            qStats.difficulty = Math.max(0, (qStats.difficulty ?? 1.0) - 0.5);
-        } else {
-            qStats.difficulty = Math.min(2, (qStats.difficulty ?? 1.0) + 0.5);
-        }
-    }
-    state.lastDifficulty = qStats?.difficulty ?? 1.0;
+    const { category, data: question } = currentQuestion;
+    const qStats = { ...getQuestionStats(category, question) };
+    qStats.total++;
+    if (isCorrect) qStats.correct++;
+    const difficulty = qStats.difficulty ?? 1.0;
+    qStats.difficulty = isCorrect ? Math.max(0, difficulty - 0.5) : Math.min(2, difficulty + 0.5);
+    state.questionStats[category] ??= {};
+    state.questionStats[category][question.id] = qStats;
+    state.lastDifficulty = qStats.difficulty;
 
+    let a11yMsg;
     if (isCorrect) {
         catStats.correct = (catStats.correct || 0) + 1;
         state.correct++;
@@ -354,6 +330,7 @@ function checkAnswer(el, selected, correct) {
         fb.className = 'feedback-area show correct';
         title.textContent = '✅ Richtig!';
         text.textContent = `+${points} Punkte (${basePoints} + ${streakBonus} Streak-Bonus)`;
+        a11yMsg = `Richtig! ${points} Punkte.`;
 
         if (state.confetti) createConfetti();
     } else {
@@ -367,6 +344,7 @@ function checkAnswer(el, selected, correct) {
         fb.className = 'feedback-area show wrong';
         title.textContent = '❌ Fast!';
         text.innerHTML = `Richtig: <strong>${correct}</strong>`;
+        a11yMsg = `Falsch. Die richtige Antwort ist: ${correct}.`;
     }
 
     document.querySelectorAll('.option-btn').forEach(b => b.classList.add('disabled'));
@@ -375,12 +353,6 @@ function checkAnswer(el, selected, correct) {
     if (skipBtn) skipBtn.classList.add('hidden');
 
     // A11y: Screenreader-Ansage und Fokus auf Weiter-Button
-    let a11yMsg;
-    if (isCorrect) {
-        a11yMsg = `Richtig! ${points} Punkte.`;
-    } else {
-        a11yMsg = `Falsch. Die richtige Antwort ist: ${correct}.`;
-    }
     if (typeof announceToScreenReader === 'function') announceToScreenReader(a11yMsg);
     setTimeout(() => {
         const nextBtn = document.getElementById('next-btn');

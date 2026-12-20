@@ -6,14 +6,8 @@
 // ======================= FACH-UMSCHALTUNG =======================
 
 async function changeGrade(grade) {
-    state.grade = grade;
-    saveState();
-
-    const available = Object.entries(subjectRegistry).filter(([k, s]) => s.grade === grade);
-    if (available.length > 0) {
-        await switchSubject(available[0][0]);
-    }
-    updateGradeUI();
+    const firstSubject = Object.keys(subjectRegistry).find(key => subjectRegistry[key].grade === grade);
+    if (Object.hasOwn(gradeRegistry, grade) && firstSubject) await switchSubject(firstSubject);
 }
 
 async function switchSubject(subjectKey) {
@@ -26,14 +20,20 @@ async function switchSubject(subjectKey) {
 
     currentSubject = subjectKey;
     currentSubjectData = null;
+    currentQuestion = null;
+    clearTimeout(hintTimer);
 
     localStorage.setItem('lernapp_currentSubject', currentSubject);
+    if (subjectKey !== MC_KEY) localStorage.setItem('lernapp_grade', subjectRegistry[subjectKey].grade);
 
-    await loadState();
+    const loading = loadState();
+    const activeState = state;
+    await loading;
+    if (activeState !== state) return;
 
     renderSubjectSelector();
     updateSubjectUI();
-    renderDashboard();
+    updateGradeUI();
     updateStatsBar();
     updateSettingsUI();
     showPanel('dashboard');
@@ -60,8 +60,8 @@ function renderDashboard() {
     grid.innerHTML = '';
 
     let unlockedPerCategory = {};
-    if (currentSubject === MC_KEY && state.unlockedIndices) {
-        state.unlockedIndices.forEach(id => {
+    if (currentSubject === MC_KEY) {
+        state.unlockedQuestionIds.forEach(id => {
             const [cat] = id.split(':');
             unlockedPerCategory[cat] = (unlockedPerCategory[cat] || 0) + 1;
         });
@@ -245,7 +245,7 @@ function getGradeSummary(grade) {
     return summary;
 }
 
-function renderStats() {
+async function renderStats() {
     const container = document.getElementById('stats-content');
     if (!container) return;
 
@@ -255,23 +255,31 @@ function renderStats() {
         return;
     }
 
+    const activeState = state;
+    const statsRegistry = subjectRegistry[currentSubject];
+    const attemptedCategories = Object.keys(subjData.categories).filter(key =>
+        Object.values(state.questionStats[key] || {}).some(stats => stats.total > 0)
+    );
+    await Promise.allSettled(attemptedCategories.map(key => loadCategoryQuestions(statsRegistry, key)));
+    if (state !== activeState || !document.getElementById('stats').classList.contains('active')) return;
+
     const rate = state.total > 0 ? Math.round(state.correct / state.total * 100) : 0;
     const currentGradeSummary = getGradeSummary(state.grade);
 
-    setTimeout(() => renderBadges(), 0);
-
     let dist = { easy: 0, medium: 0, hard: 0, unplayed: 0, totalCount: 0 };
 
-    const statsRegistry = subjectRegistry[currentSubject];
-    Object.entries(statsRegistry.questionsCache).forEach(([catKey, questions]) => {
-        questions.forEach((q, idx) => {
-            dist.totalCount++;
-            const qStats = state.questionStats[catKey]?.[idx] || { correct: 0, total: 0 };
+    Object.keys(subjData.categories).forEach(catKey => {
+        const questions = statsRegistry.questionsCache[catKey];
+        const count = questions?.length ?? subjData.questionCounts?.[catKey] ?? 0;
+        const stats = questions ? questions.map(q => getQuestionStats(catKey, q)) : Object.values(state.questionStats[catKey] || {});
+        dist.totalCount += count;
+        let attempted = 0;
+        stats.forEach(qStats => {
+            if (qStats.total === 0) return;
             const diff = qStats.difficulty ?? 1.0;
 
-            if (qStats.total === 0) {
-                dist.unplayed++;
-            } else if (diff <= 0.5) {
+            attempted++;
+            if (diff <= 0.5) {
                 dist.easy++;
             } else if (diff < 1.5) {
                 dist.medium++;
@@ -279,12 +287,13 @@ function renderStats() {
                 dist.hard++;
             }
         });
+        dist.unplayed += Math.max(0, count - attempted);
     });
 
     let allAttemptedQuestions = [];
     Object.entries(statsRegistry.questionsCache).forEach(([catKey, questions]) => {
-        questions.forEach((q, idx) => {
-            const qStat = state.questionStats[catKey]?.[idx] || { correct: 0, total: 0 };
+        questions.forEach(q => {
+            const qStat = getQuestionStats(catKey, q);
             if (qStat.total > 0) {
                 allAttemptedQuestions.push({
                     text: q.question || q.de || 'Frage',
@@ -301,13 +310,16 @@ function renderStats() {
         .sort((a, b) => a.rate - b.rate || b.total - a.total)
         .slice(0, 5);
 
-    const getPerc = (val) => (val / dist.totalCount * 100).toFixed(1);
+    const getPerc = (val) => dist.totalCount ? (val / dist.totalCount * 100).toFixed(1) : 0;
+    const grade = gradeRegistry[state.grade];
+    const isRealschuleGrade = isRealschule(state.grade);
+    const gradeColor = isRealschuleGrade ? 'var(--success)' : 'var(--secondary-color)';
 
     let html = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
-            <div class="stat-card ${currentGradeSummary.isMastered ? 'mastery-glow' : ''}" style="border-top: 4px solid ${state.grade === '6r' ? 'var(--success)' : 'var(--secondary-color)'}; text-align: left; padding: 15px; position: relative;">
+            <div class="stat-card ${currentGradeSummary.isMastered ? 'mastery-glow' : ''}" style="border-top: 4px solid ${gradeColor}; text-align: left; padding: 15px; position: relative;">
                 ${currentGradeSummary.isMastered ? '<div style="position: absolute; top: -10px; right: -10px; font-size: 1.5em;">👑</div>' : ''}
                 <div style="font-weight: bold; margin-bottom: 5px; opacity: 0.7; font-size: 0.85em;">
-                    ${state.grade === '6r' ? '📚 6. Klasse Realschule' : '🎓 8. Klasse Gymnasium'} ${currentGradeSummary.isMastered ? `<span style="color: ${state.grade === '6r' ? 'var(--success)' : 'var(--secondary-color)'}">- GEMEISTERT!</span>` : ''}
+                    ${isRealschuleGrade ? '📚' : '🎓'} ${grade.label} ${currentGradeSummary.isMastered ? `<span style="color: ${gradeColor}">- GEMEISTERT!</span>` : ''}
                 </div>
                 <div style="font-size: 1.5em; color: var(--primary-color); font-weight: bold;">${currentGradeSummary.points} <span style="font-size: 0.6em; opacity: 0.6; font-weight: normal;">Punkte</span></div>
                 <div style="font-size: 0.85em; margin-top: 5px;">Richtig: <strong>${currentGradeSummary.correct}</strong> / ${currentGradeSummary.total}</div>
@@ -371,7 +383,7 @@ function renderStats() {
     Object.entries(subjData.categories).forEach(([key, category]) => {
         const stats = state.categories[key] || { correct: 0, total: 0 };
         const cRate = stats.total > 0 ? Math.round(stats.correct / stats.total * 100) : 0;
-        const categoryTotalQuestions = statsRegistry.questionsCache[key]?.length || 0;
+        const categoryTotalQuestions = statsRegistry.questionsCache[key]?.length ?? subjData.questionCounts?.[key] ?? 0;
 
         html += `
             <div style="background: var(--card-hover); padding: 15px; border-radius: 12px; margin-bottom: 12px; border-left: 4px solid ${category.color}">
@@ -396,6 +408,7 @@ function renderStats() {
         </div>`;
 
     container.innerHTML = html;
+    renderBadges();
 }
 
 // ======================= RESET =======================
@@ -419,6 +432,7 @@ async function init() {
     }
     injectMobileStyles();
 
+    renderGradeSelector();
     renderSubjectSelector();
     updateSubjectUI();
     updateGradeUI();

@@ -7,7 +7,7 @@ function getMinecraftStatus() {
 
     let totalOtherAnswers = 0;
     let anySubjectReachedTen = false;
-    let totalPossibleMinecraft = 0;
+    const totalPossibleMinecraft = getSubjectQuestionCount(subjectRegistry[MC_KEY]);
     let totalPossibleOtherQuestions = 0;
 
     Object.entries(subjectRegistry).forEach(([key, subject]) => {
@@ -25,13 +25,9 @@ function getMinecraftStatus() {
 
         const subjectQuestionCount = getSubjectQuestionCount(subject);
 
-        if (key === MC_KEY) {
-            totalPossibleMinecraft = subjectQuestionCount;
-        } else {
-            totalPossibleOtherQuestions += subjectQuestionCount;
-            totalOtherAnswers += sTotal;
-            if (sTotal >= 10) anySubjectReachedTen = true;
-        }
+        totalPossibleOtherQuestions += subjectQuestionCount;
+        totalOtherAnswers += sTotal;
+        if (sTotal >= 10) anySubjectReachedTen = true;
     });
 
     const questionsPerUnlock = (totalPossibleMinecraft > 0 && totalPossibleOtherQuestions > 0)
@@ -44,21 +40,19 @@ function getMinecraftStatus() {
     unlockedCount = Math.min(unlockedCount, totalPossibleMinecraft);
 
     if (currentSubject === MC_KEY) {
-        if (!state.unlockedIndices) state.unlockedIndices = [];
-
-        if (state.unlockedIndices.length < unlockedCount) {
+        if (state.unlockedQuestionIds.length < unlockedCount) {
             let allPossibleKeys = [];
             const mcRegistry = subjectRegistry[MC_KEY];
             Object.entries(mcRegistry.questionsCache).forEach(([cat, list]) => {
-                list.forEach((_, idx) => allPossibleKeys.push(`${cat}:${idx}`));
+                list.forEach(question => allPossibleKeys.push(`${cat}:${question.id}`));
             });
 
-            let lockedKeys = allPossibleKeys.filter(k => !state.unlockedIndices.includes(k));
+            let lockedKeys = allPossibleKeys.filter(k => !state.unlockedQuestionIds.includes(k));
 
-            while (state.unlockedIndices.length < unlockedCount && lockedKeys.length > 0) {
+            while (state.unlockedQuestionIds.length < unlockedCount && lockedKeys.length > 0) {
                 const randIdx = Math.floor(Math.random() * lockedKeys.length);
                 const pickedKey = lockedKeys.splice(randIdx, 1)[0];
-                state.unlockedIndices.push(pickedKey);
+                state.unlockedQuestionIds.push(pickedKey);
             }
             saveState();
         }

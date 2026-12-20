@@ -2,21 +2,25 @@
 // LERNAPP - State-Management (zentraler Store)
 // ============================================
 
-function createDefaultState(grade) {
+const DEFAULT_QUESTION_STATS = { correct: 0, total: 0, difficulty: 1.0 };
+
+function createDefaultState(grade = DEFAULT_GRADE) {
     return {
-        grade: grade || '6r',
+        grade,
         points: 0, streak: 0, maxStreak: 0, total: 0, correct: 0,
         smartMode: true, confetti: true, darkMode: false,
         currentMode: 'categories', currentCategory: null, difficultyFilter: null,
         categories: {}, answers: [], questionStats: {}, subjectStats: {},
-        sessionCount: 0, unlockedIndices: [], showSkipButton: true, lastDifficulty: 1.0
+        sessionCount: 0, unlockedQuestionIds: [], showSkipButton: true, lastDifficulty: 1.0
     };
 }
 
 let state = createDefaultState();
 
 async function initializeState() {
-    const registry = subjectRegistry[currentSubject];
+    const activeState = state;
+    const subject = currentSubject;
+    const registry = subjectRegistry[subject];
     if (!registry) {
         console.error("[LernApp] Fach nicht in Registry:", currentSubject);
         return;
@@ -32,17 +36,17 @@ async function initializeState() {
             return;
         }
     }
+    if (activeState !== state || subject !== currentSubject) return;
     currentSubjectData = registry.data;
     if (!currentSubjectData) {
         console.error("Daten für Fach konnten nicht geladen werden:", currentSubject);
         return;
     }
     const validCategoryKeys = Object.keys(currentSubjectData.categories);
-    const categoriesToRemove = Object.keys(state.categories || {}).filter(k => !validCategoryKeys.includes(k));
-    categoriesToRemove.forEach(k => { delete state.categories[k]; delete state.questionStats[k]; });
-    Object.keys(currentSubjectData.categories).forEach(catKey => {
+    Object.keys(state.categories).filter(k => !validCategoryKeys.includes(k))
+        .forEach(k => delete state.categories[k]);
+    validCategoryKeys.forEach(catKey => {
         if (!state.categories[catKey]) state.categories[catKey] = { correct: 0, total: 0 };
-        if (!state.questionStats[catKey]) state.questionStats[catKey] = {};
     });
 }
 
@@ -61,41 +65,60 @@ function migrateLegacyKeys() {
 
 function mergeSafeState(parsed) {
     const safeKeys = ['points', 'streak', 'maxStreak', 'total', 'correct',
-        'smartMode', 'confetti', 'darkMode', 'categories', 'questionStats',
-        'subjectStats', 'unlockedIndices', 'sessionCount', 'lastDifficulty', 'showSkipButton'];
+        'smartMode', 'confetti', 'darkMode', 'categories',
+        'subjectStats', 'sessionCount', 'lastDifficulty', 'showSkipButton'];
     safeKeys.forEach(k => { if (k in parsed) state[k] = parsed[k]; });
+    migrateQuestionProgress(parsed);
+}
+
+function migrateQuestionProgress(parsed) {
+    // q1, q2, ... are the permanent IDs assigned in the original category order.
+    // Translate without loading the category, including progress from old exports.
+    const toQuestionId = key => /^\d+$/.test(key) ? `q${Number(key) + 1}` : key;
+    state.questionStats = Object.fromEntries(Object.entries(parsed.questionStats || {}).map(([category, stats]) => [
+        category, Object.fromEntries(Object.entries(stats || {}).map(([key, value]) => [toQuestionId(key), value]))
+    ]));
+
+    if (Array.isArray(parsed.unlockedQuestionIds)) {
+        state.unlockedQuestionIds = parsed.unlockedQuestionIds;
+    } else if (Array.isArray(parsed.unlockedIndices)) {
+        state.unlockedQuestionIds = parsed.unlockedIndices.map(key => {
+            const [category, index] = key.split(':');
+            return `${category}:${toQuestionId(index)}`;
+        });
+    }
+}
+
+function getQuestionStats(category, question) {
+    return state.questionStats[category]?.[question.id] || question.stats || DEFAULT_QUESTION_STATS;
 }
 
 async function loadState() {
     migrateLegacyKeys();
 
-    const globalDarkMode = localStorage.getItem('lernapp_darkMode') === 'true';
-    const globalConfetti = localStorage.getItem('lernapp_confetti') !== 'false';
-    const globalSmartMode = localStorage.getItem('lernapp_smartMode') !== 'false';
-    const globalSkipButton = localStorage.getItem('lernapp_showSkipButton') !== 'false';
-    let globalGrade = localStorage.getItem('lernapp_grade') || '6r';
+    const savedGrade = localStorage.getItem('lernapp_grade');
+    let globalGrade = Object.hasOwn(gradeRegistry, savedGrade) ? savedGrade : DEFAULT_GRADE;
 
     // Bestimme das zu ladende Fach
     const lastSubject = localStorage.getItem('lernapp_currentSubject');
-    if (lastSubject) {
+    if (Object.hasOwn(subjectRegistry, lastSubject)) {
         currentSubject = lastSubject;
-        if (subjectRegistry[currentSubject] && subjectRegistry[currentSubject].grade === 'aw') {
+        if (subjectRegistry[currentSubject].grade === 'aw') {
             globalGrade = 'aw';
         }
     }
 
     // Falls das gemerkte Fach nicht zur aktuellen Klassenstufe passt → erstes Fach der Stufe nehmen
-    if (!subjectRegistry[currentSubject] || subjectRegistry[currentSubject].grade !== globalGrade) {
+    const isMinecraft = currentSubject === MC_KEY && isRealschule(globalGrade);
+    if (!isMinecraft && subjectRegistry[currentSubject]?.grade !== globalGrade) {
         const firstMatch = Object.keys(subjectRegistry).find(k => subjectRegistry[k].grade === globalGrade);
-        if (firstMatch) { currentSubject = firstMatch; currentSubjectData = null; }
+        currentSubject = firstMatch || Object.keys(subjectRegistry).find(k => subjectRegistry[k].grade === DEFAULT_GRADE);
+        globalGrade = subjectRegistry[currentSubject].grade;
+        currentSubjectData = null;
     }
 
     // Neuen State anlegen
     state = createDefaultState(globalGrade);
-    state.darkMode = globalDarkMode;
-    state.confetti = globalConfetti;
-    state.smartMode = globalSmartMode;
-    state.showSkipButton = globalSkipButton;
 
     // Gespeicherten State für dieses Fach laden
     const saved = localStorage.getItem(`lernapp_${currentSubject}`);
@@ -111,18 +134,11 @@ async function loadState() {
     state.confetti = localStorage.getItem('lernapp_confetti') !== 'false';
     state.smartMode = localStorage.getItem('lernapp_smartMode') !== 'false';
     state.showSkipButton = localStorage.getItem('lernapp_showSkipButton') !== 'false';
-    state.grade = globalGrade;
-
     // Lade Fach-Metadaten und Index-Daten der Stufe
-    await initializeState();
-    await preloadGradeIndexData(state.grade);
-
-    // Stats aus dem State in den Fragen-Cache synchronisieren
-    syncStatsToData();
+    await Promise.all([initializeState(), preloadGradeIndexData(globalGrade)]);
 }
 
 function saveState() {
-    syncStatsFromData();
     localStorage.setItem('lernapp_darkMode', state.darkMode);
     localStorage.setItem('lernapp_confetti', state.confetti);
     localStorage.setItem('lernapp_smartMode', state.smartMode);
@@ -132,35 +148,7 @@ function saveState() {
     localStorage.setItem(`lernapp_${currentSubject}`, JSON.stringify(state));
 }
 
-function syncStatsToData() {
-    const registry = subjectRegistry[currentSubject];
-    if (!registry) return;
-    Object.entries(state.questionStats).forEach(([catKey, questions]) => {
-        const categoryQuestions = registry.questionsCache[catKey];
-        if (categoryQuestions) {
-            Object.entries(questions).forEach(([index, stats]) => {
-                const idx = parseInt(index);
-                if (categoryQuestions[idx]) categoryQuestions[idx].stats = { ...stats };
-            });
-        }
-    });
-}
-
-function syncStatsFromData() {
-    const registry = subjectRegistry[currentSubject];
-    if (!registry) return;
-    state.questionStats = {};
-    Object.entries(registry.questionsCache || {}).forEach(([catKey, questions]) => {
-        state.questionStats[catKey] = {};
-        questions.forEach((q, idx) => { state.questionStats[catKey][idx] = { ...q.stats }; });
-    });
-}
-
 function resetProgress() {
-    const resetRegistry = subjectRegistry[currentSubject];
-    Object.values(resetRegistry.questionsCache || {}).forEach(questions => {
-        questions.forEach(q => { q.stats = { correct: 0, total: 0, difficulty: 1.0 }; });
-    });
     state = createDefaultState(state.grade);
     state.smartMode = localStorage.getItem('lernapp_smartMode') !== 'false';
     state.confetti = localStorage.getItem('lernapp_confetti') !== 'false';
