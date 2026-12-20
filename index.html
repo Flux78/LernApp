@@ -380,6 +380,18 @@
             font-weight: 700;
         }
 
+        .study-start-star {
+            display: inline-grid;
+            place-items: center;
+            width: 1.5em;
+            height: 1.5em;
+            margin-inline-start: 0.25em;
+            border-radius: 50%;
+            background: #392501;
+            color: #ffe7a0;
+            vertical-align: middle;
+        }
+
         #topics-title {
             margin-bottom: 12px;
         }
@@ -1006,7 +1018,7 @@
         <!-- Dashboard Panel -->
         <div class="panel active" id="dashboard" role="region" aria-label="Üben">
             <div class="study-start" id="mixed-start" hidden>
-                <button type="button" class="next-btn" id="mixed-start-button" onclick="startMixedSession()" aria-describedby="mixed-description">Jetzt üben <span aria-hidden="true">✨</span></button>
+                <button type="button" class="next-btn" id="mixed-start-button" onclick="startMixedSession()" aria-describedby="mixed-description">Jetzt üben <span class="study-start-star" aria-hidden="true">✦</span></button>
                 <p id="mixed-description"></p>
             </div>
             <details class="study-progress">
