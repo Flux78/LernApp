@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lernapp-v11';
+const CACHE_NAME = 'lernapp-v12';
 const scope = new URL(self.registration.scope);
 const indexUrl = new URL('index.html', scope);
 const subjectsUrl = new URL('subjects/', scope).href;
@@ -21,9 +21,12 @@ const coreUrls = new Set([
 ].map(path => new URL(path, scope).href));
 
 self.addEventListener('install', event => {
-    event.waitUntil(caches.open(CACHE_NAME).then(cache =>
-        cache.addAll([...coreUrls].map(url => new Request(url, { cache: 'reload' })))
-    ));
+    event.waitUntil((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.addAll([...coreUrls].map(url => new Request(url, { cache: 'reload' })));
+        // An open tab must not keep serving the previous app shell after an update.
+        await self.skipWaiting();
+    })());
 });
 
 self.addEventListener('activate', event => {
