@@ -17,7 +17,6 @@ async function switchSubject(subjectKey, grade = subjectKey === MC_KEY ? state.g
     currentSubject = subjectKey;
     currentSubjectData = null;
     currentQuestion = null;
-    clearTimeout(hintTimer);
 
     localStorage.setItem('lernapp_currentSubject', currentSubject);
     localStorage.setItem('lernapp_grade', grade);
@@ -46,6 +45,8 @@ function renderDashboard() {
     grid.classList.add('animate-fade-in');
 
     const subjData = currentSubjectData;
+    const mixedStart = document.getElementById('mixed-start');
+    mixedStart.hidden = !subjData?.categories;
     if (!subjData || !subjData.categories) {
         console.error('Keine Kategorien gefunden für:', currentSubject);
         grid.innerHTML = '<p style="text-align: center; color: var(--error);">Fehler: Keine Kategorien gefunden.</p>';
@@ -53,6 +54,9 @@ function renderDashboard() {
     }
 
     const subjectAbbr = subjectRegistry[currentSubject]?.abbr || '';
+    document.getElementById('mixed-description').textContent = currentSubject === LATIN_RECAP_KEY
+        ? `Alle ${getSubjectQuestionCount(subjectRegistry[currentSubject])} Lateinfragen klassenübergreifend üben`
+        : 'Alle Themen dieses Fachs gemischt üben';
     grid.innerHTML = '';
 
     let unlockedPerCategory = {};
@@ -83,27 +87,7 @@ function renderDashboard() {
         grid.appendChild(progressCard);
     }
 
-    // 1. Gemischter Modus Karte
-    const mixedCard = document.createElement('div');
-    mixedCard.className = 'tense-card prominent-card';
-    mixedCard.style.borderLeft = '4px solid var(--primary-color)';
-    mixedCard.style.background = 'rgba(var(--primary-rgb), 0.05)';
-    const mixedDescription = currentSubject === LATIN_RECAP_KEY
-        ? `Alle ${getSubjectQuestionCount(subjectRegistry[currentSubject])} Lateinfragen klassenübergreifend üben`
-        : 'Alle Themen durcheinander üben';
-    mixedCard.innerHTML = `
-        <div class="vocab-icon">🎲</div>
-        <h3>[${subjectAbbr}] Gemischt</h3>
-        <div class="tense-desc">${mixedDescription}</div>
-        <div class="progress-section">
-            <div class="progress-header"><span>Bereit für alles?</span></div>
-            <div class="progress-bar"><div class="progress-fill high" style="width: 100%"></div></div>
-        </div>
-    `;
-    mixedCard.onclick = () => startMixedSession();
-    grid.appendChild(mixedCard);
-
-    // 2. Textaufgaben-Verstehen Karte
+    // Textaufgaben-Verstehen
     if (subjData.categories.textaufgaben_verstehen) {
         const textAufgabenData = subjData.categories.textaufgaben_verstehen;
         const textStats = state.categories.textaufgaben_verstehen || { correct: 0, total: 0 };
@@ -123,11 +107,11 @@ function renderDashboard() {
         }
 
         const textCard = document.createElement('div');
-        textCard.className = 'tense-card prominent-card';
+        textCard.className = 'tense-card';
         textCard.style.borderLeft = `4px solid ${textAufgabenData.color}`;
         textCard.innerHTML = `
             <div class="vocab-icon" style="font-size: 1.8em;">${textAufgabenData.icon}</div>
-            <h3>[${subjectAbbr}] ${textAufgabenData.name}</h3>
+            <h3><span aria-hidden="true">✨</span> [${subjectAbbr}] ${textAufgabenData.name}</h3>
             <div class="tense-desc">${textAufgabenData.desc}</div>
             <div class="progress-section">
                 <div class="progress-header"><span>Genauigkeit</span><span>${textRate}%</span></div>
@@ -142,7 +126,7 @@ function renderDashboard() {
         grid.appendChild(textCard);
     }
 
-    // 3. Kategorien
+    // Kategorien
     Object.entries(subjData.categories).forEach(([key, category]) => {
         if (key === 'textaufgaben_verstehen') return;
 
@@ -429,8 +413,6 @@ async function init() {
     } catch(e) {
         console.error('[LernApp] Fehler in loadState():', e);
     }
-    injectMobileStyles();
-
     renderSchoolSelector();
     updateSubjectUI();
     updateSchoolSelector();
@@ -438,13 +420,6 @@ async function init() {
     updateStatsBar();
     renderDashboard();
 
-    document.querySelectorAll('#toggle-smart, #toggle-smart2').forEach(t => {
-        t.classList.toggle('active', state.smartMode);
-    });
-    const confBtn = document.getElementById('toggle-confetti');
-    if (confBtn) confBtn.classList.toggle('active', state.confetti);
-    const skipTgl = document.getElementById('toggle-skip');
-    if (skipTgl) skipTgl.classList.toggle('active', state.showSkipButton);
     updateSettingsUI();
 
     applyTheme();
