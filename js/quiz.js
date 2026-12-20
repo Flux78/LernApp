@@ -189,19 +189,7 @@ function renderQuestion() {
     } else {
         document.getElementById('question-text').textContent = data.question || data.de || 'Frage';
 
-        const options = data.answers || [data.en];
-        const correct = data.correct !== undefined ? data.answers[data.correct] : data.en;
-
-        const grid = document.getElementById('options-grid');
-        grid.innerHTML = '';
-
-        options.forEach(opt => {
-            const btn = document.createElement('button');
-            btn.className = 'option-btn';
-            btn.textContent = opt;
-            btn.onclick = () => checkAnswer(btn, opt, correct);
-            grid.appendChild(btn);
-        });
+        renderAnswerOptions(data.answers || [data.en], data.correct ?? 0);
     }
 
     document.getElementById('question-text').focus({ preventScroll: true });
@@ -240,12 +228,24 @@ function renderQuestionByMode(data, mode) {
         .replace(/ \| /g, '<div style="margin-bottom: 4px;"></div>');
     document.getElementById('question-text').innerHTML = formattedQuestion;
 
-    const correct = data.correct !== undefined ? answerOptions[data.correct] : answerOptions[0];
+    renderAnswerOptions(answerOptions, data.correct ?? 0);
+}
+
+function renderAnswerOptions(options, correctIndex) {
+    // Older questions can refer to the original positions, e.g. “Beide (A und B)”.
+    const shuffled = options.map(option => option.replace(/^Beide \(([A-D]) und ([A-D])\)$/,
+        (_, first, second) => `Beide: ${options['ABCD'.indexOf(first)]} und ${options['ABCD'.indexOf(second)]}`));
+    const correct = shuffled[correctIndex];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
 
     const grid = document.getElementById('options-grid');
     grid.innerHTML = '';
 
-    answerOptions.forEach(opt => {
+    shuffled.forEach(opt => {
         const btn = document.createElement('button');
         btn.className = 'option-btn';
         btn.textContent = opt;
