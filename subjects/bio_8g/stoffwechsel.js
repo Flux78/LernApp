@@ -1,5 +1,5 @@
 window.__subjectData_bio_8g_stoffwechsel = [
-            {
+            { id: "q1",
                 question: "Wo beginnt die Verdauung?",
                 answers: [
                     "Magen",
@@ -15,7 +15,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q2",
                 question: "Welcher Nährstoff liefert am meisten Energie?",
                 answers: [
                     "Kohlenhydrate",
@@ -31,7 +31,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q3",
                 question: "Was ist die Aufgabe des Dünndarms?",
                 answers: [
                     "Zerkleinerung",
@@ -47,7 +47,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q4",
                 question: "Was macht die Magensäure?",
                 answers: [
                     "Baut Vitamine auf",
@@ -63,7 +63,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q5",
                 question: "Welcher Stoff zerlegt Stärke im Mund?",
                 answers: [
                     "Pepsin",
@@ -79,7 +79,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q6",
                 question: "Was sind Ballaststoffe?",
                 answers: [
                     "Wichtige Fette",
@@ -95,7 +95,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q7",
                 question: "Welches Organ produziert Galle?",
                 answers: [
                     "Magen",
@@ -111,7 +111,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q8",
                 question: "Was ist die Aufgabe des Dickdarms?",
                 answers: [
                     "Proteinverdauung",
@@ -127,7 +127,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q9",
                 question: "Was sind Grundnährstoffe?",
                 answers: [
                     "Burger & Pizza",
@@ -143,7 +143,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q10",
                 question: "Wofür braucht der Körper Proteine hauptsächlich?",
                 answers: [
                     "Als Brennstoff",
@@ -159,7 +159,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q11",
                 question: "Was ist Glukose?",
                 answers: [
                     "Fett",
@@ -175,7 +175,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q12",
                 question: "Was macht die Bauchspeicheldrüse?",
                 answers: [
                     "Denkt",
@@ -191,7 +191,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q13",
                 question: "Wie nennt man die Wellenbewegung des Darms?",
                 answers: [
                     "Surfen",
@@ -207,7 +207,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q14",
                 question: "Was ist Karies?",
                 answers: [
                     "Ein Vitamin",
@@ -223,7 +223,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q15",
                 question: "Was sind Vitamine?",
                 answers: [
                     "Energielieferanten",
@@ -239,7 +239,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q16",
                 question: "Welches Vitamin bildet der Körper mit Sonnenlicht?",
                 answers: [
                     "A",
@@ -255,7 +255,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q17",
                 question: "Was ist ein BMI?",
                 answers: [
                     "Bakterien-Index",
@@ -271,7 +271,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q18",
                 question: "Was passiert bei einer Laktoseintoleranz?",
                 answers: [
                     "Allergie gegen Fleisch",
@@ -287,7 +287,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q19",
                 question: "Wo wird das Insulin produziert?",
                 answers: [
                     "Leber",
@@ -303,7 +303,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q20",
                 question: "Was ist Diabetes?",
                 answers: [
                     "Knochenbruch",
@@ -319,7 +319,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q21",
                 question: "Was sind Aminosäuren?",
                 answers: [
                     "Bestandteile von Fetten",
@@ -335,7 +335,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q22",
                 question: "Warum brauchen wir Eisen?",
                 answers: [
                     "Für starke Knochen",
@@ -351,7 +351,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q23",
                 question: "Was ist Zellatmung?",
                 answers: [
                     "Luftholen der Zelle",
@@ -367,7 +367,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q24",
                 question: "Was ist der Grundumsatz?",
                 answers: [
                     "Energieverbrauch bei Sport",
@@ -383,7 +383,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q25",
                 question: "Was sind gesättigte Fettsäuren?",
                 answers: [
                     "Meist pflanzlich & gesund",
@@ -399,7 +399,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q26",
                 question: "Was macht Pepsin?",
                 answers: [
                     "Spaltet Stärke",
@@ -415,7 +415,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q27",
                 question: "Welches Organ ist die größte Drüse des Körpers?",
                 answers: [
                     "Niere",
@@ -431,7 +431,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q28",
                 question: "Wie groß ist die Oberfläche des Dünndarms ungefähr (durch Zotten)?",
                 answers: [
                     "1 m²",
@@ -447,7 +447,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q29",
                 question: "Was ist Skorbut?",
                 answers: [
                     "Hautkrankheit",
@@ -463,7 +463,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q30",
                 question: "Welche Funktion haben Mineralstoffe?",
                 answers: [
                     "Energiespender",
@@ -479,7 +479,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q31",
                 question: "Wo beginnt die Verdauung?",
                 answers: [
                     "Magen",
@@ -495,7 +495,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q32",
                 question: "Welcher Nährstoff liefert am meisten Energie?",
                 answers: [
                     "Kohlenhydrate",
@@ -511,7 +511,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q33",
                 question: "Was ist die Aufgabe des Dünndarms?",
                 answers: [
                     "Zerkleinerung",
@@ -527,7 +527,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q34",
                 question: "Was macht die Magensäure?",
                 answers: [
                     "Baut Vitamine auf",
@@ -543,7 +543,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q35",
                 question: "Welcher Stoff zerlegt Stärke im Mund?",
                 answers: [
                     "Pepsin",
@@ -559,7 +559,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q36",
                 question: "Was sind Ballaststoffe?",
                 answers: [
                     "Wichtige Fette",
@@ -575,7 +575,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q37",
                 question: "Welches Organ produziert Galle?",
                 answers: [
                     "Magen",
@@ -591,7 +591,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q38",
                 question: "Was ist die Aufgabe des Dickdarms?",
                 answers: [
                     "Proteinverdauung",
@@ -607,7 +607,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q39",
                 question: "Was sind Grundnährstoffe?",
                 answers: [
                     "Burger & Pizza",
@@ -623,7 +623,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q40",
                 question: "Wofür braucht der Körper Proteine hauptsächlich?",
                 answers: [
                     "Als Brennstoff",
@@ -639,7 +639,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q41",
                 question: "Was ist Glukose?",
                 answers: [
                     "Fett",
@@ -655,7 +655,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q42",
                 question: "Was macht die Bauchspeicheldrüse?",
                 answers: [
                     "Denkt",
@@ -671,7 +671,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q43",
                 question: "Wie nennt man die Wellenbewegung des Darms?",
                 answers: [
                     "Surfen",
@@ -687,7 +687,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q44",
                 question: "Was ist Karies?",
                 answers: [
                     "Ein Vitamin",
@@ -703,7 +703,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q45",
                 question: "Was sind Vitamine?",
                 answers: [
                     "Energielieferanten",
@@ -719,7 +719,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q46",
                 question: "Welches Vitamin bildet der Körper mit Sonnenlicht?",
                 answers: [
                     "A",
@@ -735,7 +735,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q47",
                 question: "Was ist ein BMI?",
                 answers: [
                     "Bakterien-Index",
@@ -751,7 +751,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q48",
                 question: "Was passiert bei einer Laktoseintoleranz?",
                 answers: [
                     "Allergie gegen Fleisch",
@@ -767,7 +767,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q49",
                 question: "Wo wird das Insulin produziert?",
                 answers: [
                     "Leber",
@@ -783,7 +783,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q50",
                 question: "Was ist Diabetes?",
                 answers: [
                     "Knochenbruch",
@@ -799,7 +799,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q51",
                 question: "Was sind Aminosäuren?",
                 answers: [
                     "Bestandteile von Fetten",
@@ -815,7 +815,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q52",
                 question: "Warum brauchen wir Eisen?",
                 answers: [
                     "Für starke Knochen",
@@ -831,7 +831,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q53",
                 question: "Was ist Zellatmung?",
                 answers: [
                     "Luftholen der Zelle",
@@ -847,7 +847,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q54",
                 question: "Was ist der Grundumsatz?",
                 answers: [
                     "Energieverbrauch bei Sport",
@@ -863,7 +863,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q55",
                 question: "Was sind gesättigte Fettsäuren?",
                 answers: [
                     "Meist pflanzlich & gesund",
@@ -879,7 +879,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q56",
                 question: "Was macht Pepsin?",
                 answers: [
                     "Spaltet Stärke",
@@ -895,7 +895,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q57",
                 question: "Welches Organ ist die größte Drüse des Körpers?",
                 answers: [
                     "Niere",
@@ -911,7 +911,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q58",
                 question: "Wie groß ist die Oberfläche des Dünndarms ungefähr (durch Zotten)?",
                 answers: [
                     "1 m²",
@@ -927,7 +927,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q59",
                 question: "Was ist Skorbut?",
                 answers: [
                     "Hautkrankheit",
@@ -943,7 +943,7 @@ window.__subjectData_bio_8g_stoffwechsel = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q60",
                 question: "Welche Funktion haben Mineralstoffe?",
                 answers: [
                     "Energiespender",

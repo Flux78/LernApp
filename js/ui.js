@@ -47,8 +47,21 @@ function applyTheme() {
     if (btn) btn.textContent = state.darkMode ? '☀️' : '🌙';
 }
 
+function renderGradeSelector() {
+    const container = document.getElementById('grade-selector');
+    Object.entries(gradeRegistry).forEach(([key, grade]) => {
+        const button = document.createElement('button');
+        button.id = `grade-${key}`;
+        button.className = 'subject-btn';
+        button.setAttribute('role', 'radio');
+        button.textContent = grade.label;
+        button.onclick = () => changeGrade(key);
+        container.appendChild(button);
+    });
+}
+
 function updateGradeUI() {
-    document.querySelectorAll('[id^="grade-"]').forEach(btn => {
+    document.querySelectorAll('#grade-selector button').forEach(btn => {
         const isActive = btn.id === `grade-${state.grade}`;
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-checked', isActive);
@@ -80,8 +93,7 @@ function renderSubjectSelector() {
         const isCrossGrade = (isMC && isRealschule(state.grade)) || isAW;
         if (subject.grade !== state.grade && !isCrossGrade) return;
 
-        const status = getMinecraftStatus();
-        const isLocked = isMC && !status.unlocked;
+        const isLocked = isMC && !getMinecraftStatus().unlocked;
 
         const btn = document.createElement('button');
         btn.className = isMC ? 'subject-btn minecraft-btn-style' : 'subject-btn';
@@ -117,12 +129,11 @@ function updateSubjectUI() {
     document.body.classList.toggle('minecraft-mode', currentSubject === MC_KEY);
 
     const cleanName = currentSubjectData.name.replace(/\s*\(\d+[a-zA-Z]\)/, '');
-    const gradeLabels = { '6r': '6R', '7r': '7R', '8g': '8G', '9g': '9G', 'aw': 'AW' };
-    const gradeLabel = gradeLabels[state.grade] || state.grade.toUpperCase();
+    const gradeLabel = gradeRegistry[state.grade].shortLabel;
     document.getElementById('app-title').textContent = `🎓 ${cleanName} ${gradeLabel} Master`;
     document.title = `${cleanName} (${gradeLabel}) - LernApp`;
 
-    document.querySelectorAll('.subject-btn').forEach(btn => {
+    document.querySelectorAll('#subject-selector .subject-btn').forEach(btn => {
         btn.classList.remove('active');
         btn.style.backgroundColor = '';
         btn.style.color = '';

@@ -4,8 +4,17 @@
 
 const MC_KEY = 'mc';
 
+const gradeRegistry = {
+    '6r': { label: '6. Klasse Realschule', shortLabel: '6R', school: 'realschule' },
+    '7r': { label: '7. Klasse Realschule', shortLabel: '7R', school: 'realschule' },
+    '8g': { label: '8. Klasse Gymnasium', shortLabel: '8G', school: 'gymnasium' },
+    '9g': { label: '9. Klasse Gymnasium', shortLabel: '9G', school: 'gymnasium' },
+    aw: { label: 'Allgemeinbildung', shortLabel: 'AW' }
+};
+const DEFAULT_GRADE = '6r';
+
 function isRealschule(grade) {
-    return typeof grade === 'string' && grade.endsWith('r');
+    return gradeRegistry[grade]?.school === 'realschule';
 }
 
 let currentSubject = 'eng_6r';

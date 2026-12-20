@@ -1,5 +1,5 @@
 window.__subjectData_bio_8g_nerven = [
-            {
+            { id: "q1",
                 question: "Was ist das Zentralnervensystem (ZNS)?",
                 answers: [
                     "Nur Rückenmark",
@@ -15,7 +15,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q2",
                 question: "Wie heißt die funktionelle Einheit des Nervensystems?",
                 answers: [
                     "Muskelzelle",
@@ -31,7 +31,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q3",
                 question: "Was ist ein Reflex?",
                 answers: [
                     "Lange überlegte Handlung",
@@ -47,7 +47,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q4",
                 question: "Welcher Teil des Auges reguliert den Lichteinfall?",
                 answers: [
                     "Netzhaut",
@@ -63,7 +63,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q5",
                 question: "Wo befinden sich die Sehzellen im Auge?",
                 answers: [
                     "Linse",
@@ -79,7 +79,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q6",
                 question: "Was ist eine Synapse?",
                 answers: [
                     "Teil des Knochens",
@@ -95,7 +95,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q7",
                 question: "Welches Organ ist für das Gleichgewicht zuständig?",
                 answers: [
                     "Auge",
@@ -111,7 +111,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q8",
                 question: "Was macht das Kleinhirn?",
                 answers: [
                     "Denken & Planen",
@@ -127,7 +127,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q9",
                 question: "Was ist das Hormonsystem?",
                 answers: [
                     "Schnelles Nervensystem",
@@ -143,7 +143,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q10",
                 question: "Was sind Stäbchen in der Netzhaut?",
                 answers: [
                     "Für Farbsehen",
@@ -159,7 +159,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q11",
                 question: "Was sind Zapfen in der Netzhaut?",
                 answers: [
                     "Für Farbsehen",
@@ -175,7 +175,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q12",
                 question: "Wo ist der 'Blinde Fleck'?",
                 answers: [
                     "In der Mitte",
@@ -191,7 +191,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q13",
                 question: "Was ist der 'Gelbe Fleck'?",
                 answers: [
                     "Eine Krankheit",
@@ -207,7 +207,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q14",
                 question: "Wie nennt man die Fortsätze der Nervenzelle?",
                 answers: [
                     "Wurzeln",
@@ -223,7 +223,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q15",
                 question: "Was ist Adrenalin?",
                 answers: [
                     "Schlafhormon",
@@ -239,7 +239,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q16",
                 question: "Welches Hormon senkt den Blutzuckerspiegel?",
                 answers: [
                     "Adrenalin",
@@ -255,7 +255,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q17",
                 question: "Was ist Kurzssichtigkeit?",
                 answers: [
                     "Augapfel zu kurz",
@@ -271,7 +271,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q18",
                 question: "Welches Organ ist für das Hören zuständig?",
                 answers: [
                     "Ohrmuschel",
@@ -287,7 +287,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q19",
                 question: "Was ist Akkommodation?",
                 answers: [
                     "Farbwechsel",
@@ -303,7 +303,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q20",
                 question: "Welcher Sinn nutzt Chemorezeptoren?",
                 answers: [
                     "Sehen",
@@ -319,7 +319,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q21",
                 question: "Was ist das vegetative Nervensystem?",
                 answers: [
                     "Bewusst steuerbar",
@@ -335,7 +335,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q22",
                 question: "Was macht der Sympathikus?",
                 answers: [
                     "Beruhigt",
@@ -351,7 +351,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q23",
                 question: "Wo werden die meisten Hormone gesteuert?",
                 answers: [
                     "Hypophyse (Hirnanhangsdrüse)",
@@ -367,7 +367,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q24",
                 question: "Was ist eine 'Reiz-Reaktions-Kette'?",
                 answers: [
                     "Ein Schmuckstück",
@@ -383,7 +383,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q25",
                 question: "Was leitet die Reize zum Gehirn?",
                 answers: [
                     "Motorische Nerven",
@@ -399,7 +399,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q26",
                 question: "Welcher Gehirnteil ist für das Bewusstsein zuständig?",
                 answers: [
                     "Mittelhirn",
@@ -415,7 +415,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q27",
                 question: "Was ist ein Neurotransmitter?",
                 answers: [
                     "Ein Kabel",
@@ -431,7 +431,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q28",
                 question: "Was schützt das Gehirn und das Rückenmark?",
                 answers: [
                     "Nur Knochen",
@@ -447,7 +447,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q29",
                 question: "Welches Hormon bereitet den Körper auf den Schlaf vor?",
                 answers: [
                     "Insulin",
@@ -463,7 +463,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q30",
                 question: "Was passiert bei einer Überfunktion der Schilddrüse?",
                 answers: [
                     "Man wird sehr müde",
@@ -479,7 +479,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q31",
                 question: "Was ist das Zentralnervensystem (ZNS)?",
                 answers: [
                     "Nur Rückenmark",
@@ -495,7 +495,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q32",
                 question: "Wie heißt die funktionelle Einheit des Nervensystems?",
                 answers: [
                     "Muskelzelle",
@@ -511,7 +511,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q33",
                 question: "Was ist ein Reflex?",
                 answers: [
                     "Lange überlegte Handlung",
@@ -527,7 +527,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q34",
                 question: "Welcher Teil des Auges reguliert den Lichteinfall?",
                 answers: [
                     "Netzhaut",
@@ -543,7 +543,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q35",
                 question: "Wo befinden sich die Sehzellen im Auge?",
                 answers: [
                     "Linse",
@@ -559,7 +559,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q36",
                 question: "Was ist eine Synapse?",
                 answers: [
                     "Teil des Knochens",
@@ -575,7 +575,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q37",
                 question: "Welches Organ ist für das Gleichgewicht zuständig?",
                 answers: [
                     "Auge",
@@ -591,7 +591,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q38",
                 question: "Was macht das Kleinhirn?",
                 answers: [
                     "Denken & Planen",
@@ -607,7 +607,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q39",
                 question: "Was ist das Hormonsystem?",
                 answers: [
                     "Schnelles Nervensystem",
@@ -623,7 +623,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q40",
                 question: "Was sind Stäbchen in der Netzhaut?",
                 answers: [
                     "Für Farbsehen",
@@ -639,7 +639,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q41",
                 question: "Was sind Zapfen in der Netzhaut?",
                 answers: [
                     "Für Farbsehen",
@@ -655,7 +655,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q42",
                 question: "Wo ist der 'Blinde Fleck'?",
                 answers: [
                     "In der Mitte",
@@ -671,7 +671,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q43",
                 question: "Was ist der 'Gelbe Fleck'?",
                 answers: [
                     "Eine Krankheit",
@@ -687,7 +687,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q44",
                 question: "Wie nennt man die Fortsätze der Nervenzelle?",
                 answers: [
                     "Wurzeln",
@@ -703,7 +703,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q45",
                 question: "Was ist Adrenalin?",
                 answers: [
                     "Schlafhormon",
@@ -719,7 +719,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q46",
                 question: "Welches Hormon senkt den Blutzuckerspiegel?",
                 answers: [
                     "Adrenalin",
@@ -735,7 +735,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q47",
                 question: "Was ist Kurzssichtigkeit?",
                 answers: [
                     "Augapfel zu kurz",
@@ -751,7 +751,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q48",
                 question: "Welches Organ ist für das Hören zuständig?",
                 answers: [
                     "Ohrmuschel",
@@ -767,7 +767,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q49",
                 question: "Was ist Akkommodation?",
                 answers: [
                     "Farbwechsel",
@@ -783,7 +783,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q50",
                 question: "Welcher Sinn nutzt Chemorezeptoren?",
                 answers: [
                     "Sehen",
@@ -799,7 +799,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q51",
                 question: "Was ist das vegetative Nervensystem?",
                 answers: [
                     "Bewusst steuerbar",
@@ -815,7 +815,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q52",
                 question: "Was macht der Sympathikus?",
                 answers: [
                     "Beruhigt",
@@ -831,7 +831,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q53",
                 question: "Wo werden die meisten Hormone gesteuert?",
                 answers: [
                     "Hypophyse (Hirnanhangsdrüse)",
@@ -847,7 +847,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q54",
                 question: "Was ist eine 'Reiz-Reaktions-Kette'?",
                 answers: [
                     "Ein Schmuckstück",
@@ -863,7 +863,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q55",
                 question: "Was leitet die Reize zum Gehirn?",
                 answers: [
                     "Motorische Nerven",
@@ -879,7 +879,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q56",
                 question: "Welcher Gehirnteil ist für das Bewusstsein zuständig?",
                 answers: [
                     "Mittelhirn",
@@ -895,7 +895,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q57",
                 question: "Was ist ein Neurotransmitter?",
                 answers: [
                     "Ein Kabel",
@@ -911,7 +911,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q58",
                 question: "Was schützt das Gehirn und das Rückenmark?",
                 answers: [
                     "Nur Knochen",
@@ -927,7 +927,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q59",
                 question: "Welches Hormon bereitet den Körper auf den Schlaf vor?",
                 answers: [
                     "Insulin",
@@ -943,7 +943,7 @@ window.__subjectData_bio_8g_nerven = [
                     "difficulty": 1.0
                 }
             },
-            {
+            { id: "q60",
                 question: "Was passiert bei einer Überfunktion der Schilddrüse?",
                 answers: [
                     "Man wird sehr müde",
