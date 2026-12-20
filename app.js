@@ -88,10 +88,13 @@ function renderDashboard() {
     mixedCard.className = 'tense-card prominent-card';
     mixedCard.style.borderLeft = '4px solid var(--primary-color)';
     mixedCard.style.background = 'rgba(var(--primary-rgb), 0.05)';
+    const mixedDescription = currentSubject === LATIN_RECAP_KEY
+        ? `Alle ${getSubjectQuestionCount(subjectRegistry[currentSubject])} Lateinfragen klassenübergreifend üben`
+        : 'Alle Themen durcheinander üben';
     mixedCard.innerHTML = `
         <div class="vocab-icon">🎲</div>
         <h3>[${subjectAbbr}] Gemischt</h3>
-        <div class="tense-desc">Alle Themen durcheinander üben</div>
+        <div class="tense-desc">${mixedDescription}</div>
         <div class="progress-section">
             <div class="progress-header"><span>Bereit für alles?</span></div>
             <div class="progress-bar"><div class="progress-fill high" style="width: 100%"></div></div>

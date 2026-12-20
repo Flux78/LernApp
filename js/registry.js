@@ -3,6 +3,7 @@
 // ============================================
 
 const MC_KEY = 'mc';
+const LATIN_RECAP_KEY = 'lat_recap';
 
 const schoolRegistry = {
     realschule: 'Realschule',
@@ -16,7 +17,8 @@ const gradeRegistry = {
     '8g': { label: '8. Klasse Gymnasium', shortLabel: '8G', school: 'gymnasium' },
     '9g': { label: '9. Klasse Gymnasium', shortLabel: '9G', school: 'gymnasium' },
     '10g': { label: '10. Klasse Gymnasium', shortLabel: '10G', school: 'gymnasium' },
-    aw: { label: 'Allgemeinbildung', shortLabel: 'AW' }
+    aw: { label: 'Allgemeinbildung', shortLabel: 'AW' },
+    [LATIN_RECAP_KEY]: { label: 'Latein klassenübergreifend', shortLabel: 'Klassenübergreifend' }
 };
 const DEFAULT_GRADE = '6r';
 
@@ -152,6 +154,9 @@ const subjectRegistry = {
         bg: 'url("https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1000&auto=format&fit=crop")',
         data: null, questionsCache: {} },
     lat_10g: { grade: '10g', key: 'lat_10g', name: 'Latein', abbr: 'LA', path: 'lat_10g', icon: '🏛️', color: '#f59e0b',
+        bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    [LATIN_RECAP_KEY]: { grade: LATIN_RECAP_KEY, key: LATIN_RECAP_KEY, name: 'Latein-Auffrischung', abbr: 'LA', icon: '🏛️', color: '#f59e0b',
         bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
         data: null, questionsCache: {} },
     phys_10g: { grade: '10g', key: 'phys_10g', name: 'Physik', abbr: 'PH', path: 'phys_10g', icon: '⚛️', color: '#6366f1',
