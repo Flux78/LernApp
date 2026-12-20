@@ -12,8 +12,10 @@ const schoolRegistry = {
 const gradeRegistry = {
     '6r': { label: '6. Klasse Realschule', shortLabel: '6R', school: 'realschule' },
     '7r': { label: '7. Klasse Realschule', shortLabel: '7R', school: 'realschule' },
+    '8r': { label: '8. Klasse Realschule', shortLabel: '8R', school: 'realschule' },
     '8g': { label: '8. Klasse Gymnasium', shortLabel: '8G', school: 'gymnasium' },
     '9g': { label: '9. Klasse Gymnasium', shortLabel: '9G', school: 'gymnasium' },
+    '10g': { label: '10. Klasse Gymnasium', shortLabel: '10G', school: 'gymnasium' },
     aw: { label: 'Allgemeinbildung', shortLabel: 'AW' }
 };
 const DEFAULT_GRADE = '6r';
@@ -106,6 +108,32 @@ const subjectRegistry = {
         data: null, questionsCache: {} },
     bio_8g: { grade: '8g', key: 'bio_8g', name: 'Biologie', abbr: 'BI', path: 'bio_8g', icon: '🧬', color: '#10b981',
         bg: 'url("https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    de_8r: { grade: '8r', key: 'de_8r', name: 'Deutsch', abbr: 'DE', path: 'de_8r', icon: '📚', color: '#ec4899',
+        bg: 'url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    eng_8r: { grade: '8r', key: 'eng_8r', name: 'Englisch', abbr: 'EN', path: 'eng_8r', icon: '🇬🇧', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    math_8r: { grade: '8r', key: 'math_8r', name: 'Mathematik', abbr: 'MA', path: 'math_8r', icon: '🔢', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    de_10g: { grade: '10g', key: 'de_10g', name: 'Deutsch', abbr: 'DE', path: 'de_10g', icon: '📚', color: '#ec4899',
+        bg: 'url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    eng_10g: { grade: '10g', key: 'eng_10g', name: 'Englisch', abbr: 'EN', path: 'eng_10g', icon: '🇬🇧', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    math_10g: { grade: '10g', key: 'math_10g', name: 'Mathematik', abbr: 'MA', path: 'math_10g', icon: '🔢', color: '#3b82f6',
+        bg: 'url("https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    werk_7r: { grade: '7r', key: 'werk_7r', name: 'Werken', abbr: 'WE', path: 'werk_7r', icon: '🛠️', color: '#a16207',
+        // HENG YIN – https://unsplash.com/photos/KKY0GrQPqVo
+        bg: 'url("https://images.unsplash.com/photo-1788296817269-8df0458ab799?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    werk_8r: { grade: '8r', key: 'werk_8r', name: 'Werken', abbr: 'WE', path: 'werk_8r', icon: '🛠️', color: '#a16207',
+        // Barn Images – https://unsplash.com/photos/t5YUoHW6zRo
+        bg: 'url("https://images.unsplash.com/photo-1426927308491-6380b6a9936f?q=80&w=1000&auto=format&fit=crop")',
         data: null, questionsCache: {} },
     lat_8g: { grade: '8g', key: 'lat_8g', name: 'Latein', abbr: 'LA', path: 'lat_8g', icon: '🏛️', color: '#f59e0b',
         bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
