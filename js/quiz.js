@@ -4,7 +4,6 @@
 
 let currentQuestion = null;
 let answered = false;
-let hintTimer = null;
 
 async function startCategorySession(categoryKey) {
     await startQuizSession(categoryKey, null);
@@ -39,11 +38,11 @@ async function startQuizSession(category, difficulty) {
 }
 
 function endSession() {
-    clearTimeout(hintTimer);
     state.currentCategory = null;
     state.difficultyFilter = null;
     state.sessionCount = 0;
     showPanel('dashboard');
+    document.getElementById('mixed-start-button').focus();
     saveState();
 }
 
@@ -64,8 +63,6 @@ function nextQuestion() {
     if (skipBtn) {
         skipBtn.classList.toggle('hidden', !state.showSkipButton);
     }
-
-    clearTimeout(hintTimer);
 
     state.sessionCount++;
 
@@ -163,6 +160,7 @@ function nextQuestion() {
 
     currentQuestion = questionObj;
     renderQuestion();
+    document.getElementById('learn').scrollIntoView({ block: 'start' });
 }
 
 function renderQuestion() {
@@ -175,32 +173,21 @@ function renderQuestion() {
     if (state.difficultyFilter) tagText += ` (Filter: ${state.difficultyFilter})`;
 
     document.getElementById('question-tag').textContent = tagText;
-    document.getElementById('question-tag').style.background = category.color + '20';
-    document.getElementById('question-tag').style.color = category.color;
 
     const progressFill = document.getElementById('session-progress-fill');
-    if (progressFill) {
-        const percent = Math.min((state.sessionCount / 10) * 100, 100);
-        progressFill.style.width = `${percent}%`;
-    }
+    const percent = Math.min(state.sessionCount * 10, 100);
+    progressFill.style.width = `${percent}%`;
+    progressFill.parentElement.setAttribute('aria-valuenow', percent);
+
+    const hint = document.getElementById('question-context');
+    hint.open = false;
+    hint.hidden = !data.hint;
+    document.getElementById('hint-text').innerHTML = data.hint || '';
 
     if (data.mode) {
         renderQuestionByMode(data, data.mode);
     } else {
         document.getElementById('question-text').textContent = data.question || data.de || 'Frage';
-
-        const contextEl = document.getElementById('question-context');
-        if (data.hint) {
-            contextEl.innerHTML = `<div class="hint-icon" title="Hinweis anzeigen">💡</div><div class="hint-text">${data.hint}</div>`;
-            contextEl.classList.remove('hidden');
-
-            hintTimer = setTimeout(() => {
-                const icon = contextEl.querySelector('.hint-icon');
-                if (icon) icon.classList.add('wobble');
-            }, 10000);
-        } else {
-            contextEl.classList.add('hidden');
-        }
 
         const options = data.answers || [data.en];
         const correct = data.correct !== undefined ? data.answers[data.correct] : data.en;
@@ -217,9 +204,7 @@ function renderQuestion() {
         });
     }
 
-    // A11y: Fokus auf erste Antwort-Option setzen
-    const firstOption = document.getElementById('options-grid').querySelector('button');
-    if (firstOption) firstOption.focus();
+    document.getElementById('question-text').focus({ preventScroll: true });
 }
 
 function renderQuestionByMode(data, mode) {
@@ -255,19 +240,6 @@ function renderQuestionByMode(data, mode) {
         .replace(/ \| /g, '<div style="margin-bottom: 4px;"></div>');
     document.getElementById('question-text').innerHTML = formattedQuestion;
 
-    const contextEl = document.getElementById('question-context');
-    if (data.hint) {
-        contextEl.innerHTML = `<div class="hint-icon" title="Hinweis anzeigen">💡</div><div class="hint-text">${data.hint}</div>`;
-        contextEl.classList.remove('hidden');
-
-        hintTimer = setTimeout(() => {
-            const icon = contextEl.querySelector('.hint-icon');
-            if (icon) icon.classList.add('wobble');
-        }, 10000);
-    } else {
-        contextEl.classList.add('hidden');
-    }
-
     const correct = data.correct !== undefined ? answerOptions[data.correct] : answerOptions[0];
 
     const grid = document.getElementById('options-grid');
@@ -280,16 +252,11 @@ function renderQuestionByMode(data, mode) {
         btn.onclick = () => checkAnswer(btn, opt, correct);
         grid.appendChild(btn);
     });
-
-    // A11y: Fokus auf erste Antwort-Option
-    const firstOption = grid.querySelector('button');
-    if (firstOption) firstOption.focus();
 }
 
 function checkAnswer(el, selected, correct) {
     if (answered || !currentQuestion) return;
     answered = true;
-    clearTimeout(hintTimer);
 
     const isCorrect = selected === correct;
     const fb = document.getElementById('feedback-area');
@@ -347,17 +314,15 @@ function checkAnswer(el, selected, correct) {
         a11yMsg = `Falsch. Die richtige Antwort ist: ${correct}.`;
     }
 
-    document.querySelectorAll('.option-btn').forEach(b => b.classList.add('disabled'));
-    document.getElementById('next-btn').classList.remove('hidden');
+    document.querySelectorAll('.option-btn').forEach(button => { button.disabled = true; });
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.classList.remove('hidden');
     const skipBtn = document.getElementById('skip-btn');
     if (skipBtn) skipBtn.classList.add('hidden');
 
     // A11y: Screenreader-Ansage und Fokus auf Weiter-Button
     if (typeof announceToScreenReader === 'function') announceToScreenReader(a11yMsg);
-    setTimeout(() => {
-        const nextBtn = document.getElementById('next-btn');
-        if (nextBtn) nextBtn.focus();
-    }, 100);
+    nextBtn.focus();
 
     updateStatsBar();
     saveState();

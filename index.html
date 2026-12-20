@@ -31,7 +31,8 @@
             --text-color: #333;
             --card-bg: #fff;
             --primary-color: #4CAF50;
-            --primary-color-rgb: 76, 175, 80;
+            --action-color: #334155;
+            --accent-surface: var(--card-bg);
             --secondary-color: #2196F3;
             --border-color: #ddd;
             --success: #10b981;
@@ -41,11 +42,7 @@
             --error: #ef4444;
             --error-rgb: 239, 68, 68;
             --subject-bg: none;
-            /* Neue Variablen für Glossy-Effekt */
-            --glossy-highlight: linear-gradient(to bottom, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%);
-            --glossy-shadow-inset: inset 0 1px 0 rgba(255,255,255,0.2);
-            --button-base-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            --card-base-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            --card-base-shadow: 0 1px 3px rgba(0,0,0,0.08);
             --border-radius-btn: 8px;
             --border-radius-card: 12px;
         }
@@ -55,14 +52,11 @@
             --text-color: #f0f0f0;
             --card-bg: #2d2d2d;
             --primary-color: #66bb6a;
-            --primary-color-rgb: 102, 187, 106;
             --secondary-color: #42a5f5;
             --border-color: #444;
             --success-rgb: 52, 211, 153;
             --warning-rgb: 251, 191, 36;
             --error-rgb: 248, 113, 113;
-            --glossy-highlight: linear-gradient(to bottom, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
-            --glossy-shadow-inset: inset 0 1px 0 rgba(255,255,255,0.02);
             --success: #34d399;
             --warning: #fbbf24;
             --error: #f87171;
@@ -105,19 +99,49 @@
         }
 
         header {
+            position: relative;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 12px;
             flex-wrap: wrap;
             gap: 10px;
         }
         
         h1 {
-            color: var(--primary-color);
             font-size: 1.5em;
+            overflow-wrap: anywhere;
+        }
+
+        @supports (color: color-mix(in srgb, white, black)) {
+            :root {
+                --action-color: color-mix(in srgb, var(--primary-color) 45%, black);
+                --accent-surface: color-mix(in srgb, var(--primary-color) 10%, var(--card-bg));
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        :is(button, summary, a):focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            inset-inline-start: -9999px;
+        }
+
+        .skip-link:focus {
+            position: fixed;
+            inset: 8px auto auto 8px;
+            z-index: 3000;
+            padding: 10px;
+            color: var(--text-color);
+            background: var(--card-bg);
         }
         
         #school-selector {
@@ -191,25 +215,20 @@
         }
         
         .subject-btn {
-            padding: 8px 16px;
-            border: 2px solid var(--border-color);
-            border-radius: var(--border-radius-btn); /* Fancier: leicht abgerundet */
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-btn);
             background: var(--card-bg);
-            background-image: var(--glossy-highlight); /* Fancier: Glossy-Effekt */
-            box-shadow: var(--button-base-shadow), var(--glossy-shadow-inset); /* Fancier: Tieferer Schatten */
             color: var(--text-color);
             cursor: pointer;
-            transition: all 0.3s;
             font-size: 14px;
         }
-        .subject-btn:hover {
-            transform: translateY(-2px) scale(1.02); /* Fancier: Etwas stärkerer Hover-Effekt */
-            box-shadow: var(--button-base-shadow), var(--glossy-shadow-inset), 0 8px 16px rgba(0,0,0,0.2); /* Fancier: Tieferer Schatten auf Hover */
-        }
-        @keyframes pulse {
-            0% { transform: translateY(-2px) scale(1); }
-            50% { transform: translateY(-2px) scale(1.05); }
-            100% { transform: translateY(-2px) scale(1); }
+        @media (hover: hover) {
+            .subject-btn:hover { background: var(--accent-surface); }
         }
 
         @keyframes fadeInUp {
@@ -223,52 +242,30 @@
             }
         }
 
-        @keyframes wobble {
-            0%, 100% { transform: rotate(0); }
-            25% { transform: rotate(-15deg); }
-            75% { transform: rotate(15deg); }
-        }
-
-        .wobble {
-            animation: wobble 0.3s ease-in-out infinite;
-        }
-
         .animate-fade-in {
             animation: fadeInUp 0.4s ease-out forwards;
         }
         
-        .subject-btn.active {
-            background: var(--primary-color);
-            color: white;
+        .subject-btn.active, .theme-toggle[aria-expanded="true"] {
+            background: var(--accent-surface);
             border-color: var(--primary-color);
         }
         .theme-toggle {
-            background: none;
-            border: 2px solid var(--border-color);
-            border-radius: 20px;
-            padding: 8px 16px;
+            min-width: 44px;
+            min-height: 44px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-btn);
             cursor: pointer;
             color: var(--text-color);
-            transition: transform 0.3s ease, background-color 0.3s, color 0.3s;
             font-size: 14px;
-            border-radius: var(--border-radius-btn); /* Fancier: leicht abgerundet */
-            box-shadow: var(--button-base-shadow), var(--glossy-shadow-inset); /* Fancier: Glossy-Effekt */
-        }
-        .theme-toggle:hover {
-            background-color: var(--primary-color);
-            color: white;
-        }
-        .theme-toggle.active {
-            transform: rotate(90deg);
-            background-color: var(--primary-color);
-            color: white;
         }
 
         .subject-points-legend {
             display: flex;
             gap: 10px;
             justify-content: center;
-            margin-bottom: 15px;
+            margin: 4px 0 12px;
             flex-wrap: wrap;
         }
 
@@ -285,27 +282,33 @@
 
         .school-navigation {
             text-align: center;
-            padding: 12px;
-            margin-bottom: 20px;
+            padding: 8px;
+            margin-bottom: 12px;
             background-color: var(--card-bg);
-            border-radius: 8px;
-            border-radius: var(--border-radius-card); /* Fancier: abgerundet */
-            box-shadow: var(--card-base-shadow); /* Fancier: Tieferer Schatten */
+            border-radius: var(--border-radius-card);
             font-size: 14px;
             color: var(--text-color);
             border: 1px solid var(--border-color);
         }
 
+        .study-progress {
+            margin-bottom: 12px;
+            border-block-end: 1px solid var(--border-color);
+        }
+
+        .study-progress summary, .hint-container summary {
+            min-height: 44px;
+            padding: 11px 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
         .stats-bar {
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 20px;
-            padding: 15px;
-            background-color: var(--card-bg);
-            border-radius: var(--border-radius-card); /* Fancier: abgerundet */
-            background-image: var(--glossy-highlight); /* Fancier: Glossy-Effekt */
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+            padding: 8px 0;
+            overflow-wrap: anywhere;
         }
 
         .stat {
@@ -313,9 +316,8 @@
         }
 
         .stat-value {
-            font-size: 24px;
+            font-size: 1.2rem;
             font-weight: bold;
-            color: var(--primary-color);
         }
 
         .stat-label {
@@ -327,29 +329,27 @@
         /* Navigation Tabs */
         .nav-tabs {
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
+            gap: 8px;
+            margin-bottom: 12px;
         }
 
         .nav-tab {
-            padding: 10px 20px;
-            border: none;
+            min-height: 44px;
+            padding: 8px 14px;
+            border: 1px solid transparent;
             background: none;
-            background-image: var(--glossy-highlight); /* Fancier: Glossy-Effekt */
             color: var(--text-color);
             cursor: pointer;
-            border-radius: var(--border-radius-btn) var(--border-radius-btn) 0 0; /* Fancier: abgerundet oben */
-            transition: all 0.3s;
+            border-radius: var(--border-radius-btn);
             font-size: 14px;
         }
         .nav-tab:hover {
             background: var(--card-bg);
         }
         .nav-tab.active {
-            background: var(--primary-color);
-            color: white;
+            background: var(--accent-surface);
+            border-color: var(--primary-color);
+            font-weight: 600;
         }
 
         /* Achievement Styles */
@@ -359,22 +359,29 @@
             background: linear-gradient(145deg, var(--card-bg), rgba(245, 158, 11, 0.05));
         }
 
-        .prominent-card {
-            border: 2px solid var(--primary-color) !important;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2) !important;
-            transform: scale(1.02);
-            background: rgba(var(--primary-color-rgb), 0.05);
+        .study-start {
+            background: var(--accent-surface);
+            border: 1px solid var(--border-color);
+            border-inline-start: 4px solid var(--primary-color);
+            border-radius: var(--border-radius-card);
+            padding: 14px;
+            margin-bottom: 6px;
         }
-        [data-theme="dark"] .prominent-card {
-            box-shadow: 0 10px 20px rgba(0,0,0,0.4) !important;
-            background: rgba(var(--primary-color-rgb), 0.1);
+
+        .study-start p {
+            margin-top: 8px;
+            font-size: 0.9rem;
         }
-        .prominent-card::after {
-            content: "✨";
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            font-size: 1.2em;
+
+        #mixed-start-button {
+            background: linear-gradient(180deg, #ffe7a0, #f4c658);
+            border-color: #b67a1e;
+            color: #392501;
+            font-weight: 700;
+        }
+
+        #topics-title {
+            margin-bottom: 12px;
         }
         .badge-item {
             background: var(--card-bg);
@@ -445,17 +452,16 @@
 
         .tense-card {
             background: var(--card-bg);
-            border-radius: 12px;
+            border-radius: var(--border-radius-card);
             padding: 20px;
             border: 1px solid var(--border-color);
             cursor: pointer;
-            transition: all 0.3s;
+            transition: box-shadow 0.2s;
             text-align: center;
         }
 
-        .tense-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        @media (hover: hover) {
+            .tense-card:hover { box-shadow: var(--card-base-shadow); }
         }
 
         .vocab-icon {
@@ -524,29 +530,50 @@
         /* Quiz Container */
         .quiz-container {
             background-color: var(--card-bg);
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: clamp(12px, 3vw, 24px);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--card-base-shadow);
             border: 1px solid var(--border-color);
+            overflow-wrap: anywhere;
         }
 
         .question-header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
             display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
+            padding: 6px 0;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-meta {
+            flex: 1 1 15rem;
+            min-width: 0;
+            display: grid;
+            gap: 5px;
+        }
+
+        .quiz-actions {
+            margin-inline-start: auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 6px;
         }
 
         #question-tag {
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.85em;
+            font-size: 0.875rem;
             font-weight: bold;
         }
 
         .session-progress-container {
-            width: 120px;
-            height: 8px;
+            height: 5px;
             background: var(--border-color);
             border-radius: 4px;
             overflow: hidden;
@@ -560,91 +587,61 @@
         }
 
         .question {
-            font-size: 1.3em;
-            margin-bottom: 20px;
-            line-height: 1.6;
+            font-size: clamp(1.125rem, 3vw, 1.3rem);
+            margin-bottom: 12px;
+            line-height: 1.45;
             white-space: pre-line;
         }
 
         .hint-container {
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: help;
-            width: fit-content;
-        }
-
-        .hint-icon {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            font-size: 14px;
-            transition: all 0.3s;
+            margin-bottom: 8px;
         }
 
         .hint-text {
-            opacity: 0;
-            transition: opacity 0.3s;
-            font-style: italic;
+            padding: 8px 10px;
+            background: var(--accent-surface);
+            border-radius: var(--border-radius-btn);
             font-size: 0.9em;
-            pointer-events: none;
-        }
-
-        .hint-container:hover .hint-text {
-            opacity: 0.8;
-        }
-
-        .hint-container:hover .hint-icon {
-            background: var(--warning);
-            border-color: var(--warning);
-            transform: scale(1.1);
         }
 
         #options-grid {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 10px;
         }
 
         .option-btn {
-            padding: 15px;
-            border: 2px solid var(--border-color);
-            border-radius: 8px;
+            padding: 12px 14px;
+            min-height: 48px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-btn);
             background-color: var(--card-bg);
             color: var(--text-color);
             cursor: pointer;
-            transition: all 0.3s;
             text-align: left;
             font-size: 16px;
+            scroll-margin-top: 7rem;
         }
 
-        .option-btn:hover {
-            background-color: var(--secondary-color);
-            color: white;
-            border-color: var(--secondary-color);
+        @media (hover: hover) {
+            .option-btn:hover:not(:disabled) {
+                background-color: var(--accent-surface);
+                border-color: var(--primary-color);
+            }
         }
 
         .option-btn.correct {
-            background-color: var(--success);
-            color: white;
+            background-color: rgba(var(--success-rgb), 0.15);
             border-color: var(--success);
         }
 
         .option-btn.wrong {
-            background-color: var(--error);
-            color: white;
+            background-color: rgba(var(--error-rgb), 0.15);
             border-color: var(--error);
         }
 
-        .option-btn.disabled {
-            pointer-events: none;
-            opacity: 0.6;
+        .option-btn:disabled {
+            cursor: default;
         }
 
         .feedback-area {
@@ -675,14 +672,30 @@
         }
 
         .next-btn, .end-btn {
-            padding: 12px 30px;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 5px;
+            min-height: 44px;
+            padding: 8px 14px;
+            background-color: var(--action-color);
+            color: #fff;
+            border: 1px solid transparent;
+            border-radius: var(--border-radius-btn);
             cursor: pointer;
             font-size: 16px;
             transition: opacity 0.3s;
+        }
+
+        .next-btn:focus-visible, .end-btn:focus-visible {
+            outline-color: var(--text-color);
+        }
+
+        .end-btn {
+            background: var(--card-bg);
+            border-color: var(--border-color);
+            color: var(--text-color);
+        }
+
+        #next-btn {
+            margin-top: 10px;
+            width: 100%;
         }
 
         .next-btn:hover, .end-btn:hover {
@@ -739,35 +752,34 @@
         }
 
         /* Settings */
-        .settings-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
         .toggle-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px;
-            background: var(--card-bg);
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
+            gap: 8px;
+            width: 100%;
+            min-height: 44px;
+            padding: 6px 0;
+            border: 0;
+            background: none;
+            color: var(--text-color);
+            font: inherit;
+            text-align: start;
+            cursor: pointer;
         }
 
         .toggle-btn {
+            flex: 0 0 auto;
             width: 50px;
             height: 26px;
             background: var(--border-color);
             border-radius: 13px;
             position: relative;
-            cursor: pointer;
             transition: background 0.3s;
         }
 
-        .toggle-btn.active {
-            background: var(--primary-color);
+        .toggle-item[aria-pressed="true"] .toggle-btn {
+            background: var(--action-color);
         }
 
         .toggle-btn::after {
@@ -782,38 +794,41 @@
             transition: transform 0.3s;
         }
 
-        .toggle-btn.active::after {
+        .toggle-item[aria-pressed="true"] .toggle-btn::after {
             transform: translateX(24px);
         }
 
         /* Dropdown Styles */
-        .dropdown-wrapper {
-            position: relative;
-        }
-
         .dropdown-menu {
             position: absolute;
-            top: calc(100% + 10px);
-            right: 0;
+            top: calc(100% + 6px);
+            inset-inline-end: 0;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            width: 280px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-radius: var(--border-radius-card);
+            width: min(100%, 19rem);
+            max-height: calc(100vh - 6rem);
+            max-height: calc(100dvh - 6rem);
+            overflow-y: auto;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
             z-index: 2000;
-            padding: 15px;
-            display: none; /* Standardmäßig versteckt */
+            padding: 12px;
         }
 
-        .dropdown-menu.show {
-            display: block; /* Nur sichtbar mit der .show Klasse */
-            animation: fadeInUp 0.2s ease-out;
+        .settings-title {
+            margin-bottom: 4px;
+            font-weight: 700;
         }
 
-        .dropdown-menu .toggle-item {
-            border: none;
-            padding: 10px 5px;
-            background: none;
+        .settings-action {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+            font-size: 0.875rem;
+        }
+
+        .settings-reset {
+            border-color: var(--error);
         }
 
         /* Confetti */
@@ -884,23 +899,45 @@
 
         /* Responsive */
         @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                text-align: center;
+            .container { padding: 12px; }
+
+            header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+
+            h1 { font-size: 1.125rem; }
+
+            #school-selector {
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 6px;
             }
 
-            #category-grid, #learn-category-grid {
-                grid-template-columns: 1fr;
+            #school-selector > .school-menu { grid-column: span 6; }
+
+            #school-selector > .subject-btn {
+                grid-column: span 4;
+                min-width: 0;
+                padding-inline: 3px;
+                font-size: 0.75rem;
+                overflow-wrap: anywhere;
             }
 
-            .stats-bar {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
+            #school-selector > [data-subject="mc"] { grid-column: span 3; }
 
-            .nav-tabs {
-                flex-wrap: wrap;
-            }
+            #school-selector > [data-subject="aw"] { grid-column: span 5; }
+
+            #mixed-start-button { width: 100%; }
+
+            #category-grid, #learn-category-grid { grid-template-columns: minmax(0, 1fr); }
+
+            .tense-card { padding: 14px; }
+
+            .question-meta { flex-basis: 100%; }
+
+            .quiz-actions .end-btn { font-size: 0.875rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in { animation: none; }
         }
 
         /* Loading-Spinner & Skeleton (fuer dynamisches Nachladen) */
@@ -930,35 +967,29 @@
 </head>
 <body>
     <div class="container">
-        <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:9999" onfocus="this.style.cssText='position:fixed;top:0;left:0;padding:10px;background:var(--primary-color);color:#fff;width:auto;height:auto;font-size:16px;z-index:9999'">Zum Hauptinhalt springen</a>
+        <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
         <header>
             <h1 id="app-title">🎓 LernApp</h1>
-            <div style="display: flex; gap: 8px; position: relative;">
-                <div class="dropdown-wrapper">
-                    <button class="theme-toggle" onclick="toggleSettingsDropdown(event)" title="Einstellungen">⚙️</button>
-                    <div id="settings-dropdown" class="dropdown-menu">
-                        <div style="padding: 10px; font-weight: bold; border-bottom: 1px solid var(--border-color); margin-bottom: 5px;">⚙️ Einstellungen</div>
-                        <div class="settings-grid" style="display: block;">
-                            <div class="toggle-item">
-                                <span style="font-size: 0.9em;">🧠 Smart Mode</span>
-                                <div class="toggle-btn active" id="toggle-smart" onclick="toggleSmart()"></div>
-                            </div>
-                            <div class="toggle-item">
-                                <span style="font-size: 0.9em;">🎉 Konfetti</span>
-                                <div class="toggle-btn active" id="toggle-confetti" onclick="toggleConfetti()"></div>
-                            </div>
-                            <div class="toggle-item">
-                                <span style="font-size: 0.9em;">⏭️ Skip-Button</span>
-                                <div class="toggle-btn active" id="toggle-skip" onclick="toggleSkipButton()"></div>
-                            </div>
-                        </div>
-                        <button class="end-btn" onclick="exportProgress()" style="background: var(--secondary-color); width: 100%; margin-top: 10px; padding: 8px; font-size: 14px;">⬇️ Fortschritt exportieren</button>
-                        <button class="end-btn" onclick="document.getElementById('importFileInput').click()" style="background: var(--secondary-color); width: 100%; margin-top: 5px; padding: 8px; font-size: 14px;">⬆️ Fortschritt importieren</button>
-                        <input type="file" id="importFileInput" accept=".json" style="display: none;" onchange="importProgress(event)">
-                        <button class="end-btn" onclick="resetProgress()" style="background: var(--error); width: 100%; margin-top: 10px; padding: 8px; font-size: 14px;">🗑️ Aktuelles Fach zurücksetzen</button>
-                    </div>
+            <div class="header-actions">
+                <button type="button" class="theme-toggle" id="settings-button" onclick="toggleSettingsDropdown()"
+                        title="Einstellungen" aria-label="Einstellungen" aria-expanded="false" aria-controls="settings-dropdown">⚙️</button>
+                <div id="settings-dropdown" class="dropdown-menu" hidden>
+                    <p class="settings-title">Einstellungen</p>
+                    <button type="button" class="toggle-item" id="toggle-smart" onclick="toggleSmart()" aria-pressed="true">
+                        🧠 Smart Mode <span class="toggle-btn" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="toggle-item" id="toggle-confetti" onclick="toggleConfetti()" aria-pressed="true">
+                        🎉 Konfetti <span class="toggle-btn" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="toggle-item" id="toggle-skip" onclick="toggleSkipButton()" aria-pressed="true">
+                        ⏭️ Überspringen erlauben <span class="toggle-btn" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="end-btn settings-action" onclick="exportProgress()">⬇️ Fortschritt exportieren</button>
+                    <button type="button" class="end-btn settings-action" onclick="document.getElementById('importFileInput').click()">⬆️ Fortschritt importieren</button>
+                    <input type="file" id="importFileInput" accept=".json" hidden onchange="importProgress(event)">
+                    <button type="button" class="end-btn settings-action settings-reset" onclick="resetProgress()">🗑️ Aktuelles Fach zurücksetzen</button>
                 </div>
-                <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌙</button>
+                <button type="button" class="theme-toggle" id="theme-btn" onclick="toggleTheme()" aria-label="Dunkles Design aktivieren">🌙</button>
             </div>
         </header>
 
@@ -966,35 +997,41 @@
             <div id="school-selector"></div>
         </nav>
 
-        <div id="subject-points-legend" class="subject-points-legend"></div>
-
-        <div class="stats-bar">
-            <div class="stat">
-                <div class="stat-value" id="stat-points">0</div>
-                <div class="stat-label">Punkte</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" id="stat-streak">0</div>
-                <div class="stat-label">Streak</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" id="stat-accuracy">0%</div>
-                <div class="stat-label">Quote</div>
-            </div>
-            <div class="stat">
-                <div class="stat-value" id="stat-level">1</div>
-                <div class="stat-label">Level</div>
-            </div>
-        </div>
-
         <div class="nav-tabs" role="tablist" aria-label="Bereiche">
-            <button class="nav-tab active" role="tab" aria-selected="true" data-panel="dashboard" onclick="showPanel('dashboard')">📊 Dashboard</button>
+            <button class="nav-tab active" role="tab" aria-selected="true" data-panel="dashboard" onclick="showPanel('dashboard')">📚 Üben</button>
             <button class="nav-tab" role="tab" aria-selected="false" data-panel="stats" id="tab-stats" onclick="showPanel('stats')">📈 Statistik</button>
         </div>
 
+        <main id="main-content" tabindex="-1">
         <!-- Dashboard Panel -->
-        <div class="panel active" id="dashboard" role="region" aria-label="Dashboard">
-            <h3 style="margin-bottom: 15px;">Deine Lernfortschritte</h3>
+        <div class="panel active" id="dashboard" role="region" aria-label="Üben">
+            <div class="study-start" id="mixed-start" hidden>
+                <button type="button" class="next-btn" id="mixed-start-button" onclick="startMixedSession()" aria-describedby="mixed-description">Jetzt üben <span aria-hidden="true">✨</span></button>
+                <p id="mixed-description"></p>
+            </div>
+            <details class="study-progress">
+                <summary>Dein Fortschritt</summary>
+                <div class="stats-bar">
+                    <div class="stat">
+                        <div class="stat-value" id="stat-points">0</div>
+                        <div class="stat-label">Punkte</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-streak">0</div>
+                        <div class="stat-label">Streak</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-accuracy">0%</div>
+                        <div class="stat-label">Quote</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-level">1</div>
+                        <div class="stat-label">Level</div>
+                    </div>
+                </div>
+                <div id="subject-points-legend" class="subject-points-legend"></div>
+            </details>
+            <h2 id="topics-title">Themen</h2>
             <div id="category-grid"></div>
         </div>
 
@@ -1002,28 +1039,30 @@
         <div id="learn" class="panel">
             <div class="quiz-container">
                 <div class="question-header">
-                    <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="question-meta">
                         <span id="question-tag">Kategorie</span>
-                        <div class="session-progress-container" title="Sitzungsfortschritt">
+                        <div class="session-progress-container" role="progressbar" aria-label="Sitzungsfortschritt" aria-valuenow="0">
                             <div id="session-progress-fill" class="session-progress-fill"></div>
                         </div>
                     </div>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="next-btn hidden" id="next-btn" onclick="nextQuestion()">Weiter →</button>
-                        <button class="end-btn" id="skip-btn" style="background: var(--secondary-color);" onclick="skipQuestion()">⏭️ Überspringen</button>
-                        <button class="end-btn" onclick="endSession()">✕ Beenden</button>
+                    <div class="quiz-actions">
+                        <button type="button" class="end-btn" id="skip-btn" onclick="skipQuestion()">Überspringen</button>
+                        <button type="button" class="end-btn" onclick="endSession()">✕ Beenden</button>
                     </div>
                 </div>
-                <div class="question" id="question-text">Frage</div>
-                <div id="question-context" class="hint-container"></div>
+                <div class="question" id="question-text" tabindex="-1">Frage</div>
+                <details id="question-context" class="hint-container" hidden>
+                    <summary>💡 Hinweis</summary>
+                    <div class="hint-text" id="hint-text"></div>
+                </details>
                 <div id="options-grid"></div>
                 <div class="feedback-area" id="feedback-area">
                     <div id="feedback-title"></div>
                     <div id="feedback-text"></div>
                 </div>
+                <button type="button" class="next-btn hidden" id="next-btn" onclick="nextQuestion()">Weiter →</button>
             </div>
         </div>
-
         <!-- Stats Panel -->
         <div class="panel" id="stats">
             <div class="quiz-container">
@@ -1032,6 +1071,7 @@
                 </div>
             </div>
         </div>
+        </main>
 
     </div>
 

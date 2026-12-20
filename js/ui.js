@@ -17,20 +17,28 @@ function showPanel(id) {
     if (id === 'stats') renderStats();
 }
 
-function toggleSettingsDropdown(event) {
-    if (event) event.stopPropagation();
+function setSettingsOpen(isOpen) {
     const dropdown = document.getElementById('settings-dropdown');
-    const gearBtn = document.querySelector('.dropdown-wrapper .theme-toggle');
-    const isOpen = dropdown.classList.toggle('show');
-    gearBtn.classList.toggle('active', isOpen);
+    dropdown.hidden = !isOpen;
+    document.getElementById('settings-button').setAttribute('aria-expanded', isOpen);
 }
 
-document.addEventListener('click', (e) => {
+function toggleSettingsDropdown() {
+    setSettingsOpen(document.getElementById('settings-dropdown').hidden);
+}
+
+document.addEventListener('click', event => {
     const dropdown = document.getElementById('settings-dropdown');
-    const gearBtn = document.querySelector('.dropdown-wrapper .theme-toggle');
-    if (dropdown && dropdown.classList.contains('show') && !dropdown.contains(e.target) && e.target !== gearBtn) {
-        dropdown.classList.remove('show');
-        gearBtn.classList.remove('active');
+    const trigger = document.getElementById('settings-button');
+    if (!dropdown.hidden && !dropdown.contains(event.target) && !trigger.contains(event.target)) {
+        setSettingsOpen(false);
+    }
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !document.getElementById('settings-dropdown').hidden) {
+        setSettingsOpen(false);
+        document.getElementById('settings-button').focus();
     }
 });
 
@@ -44,7 +52,8 @@ function applyTheme() {
     const html = document.documentElement;
     const btn = document.getElementById('theme-btn');
     html.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
-    if (btn) btn.textContent = state.darkMode ? '☀️' : '🌙';
+    btn.textContent = state.darkMode ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', state.darkMode ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren');
 }
 
 function renderSchoolSelector() {
@@ -164,7 +173,7 @@ function updateSubjectUI() {
     const gradeLabel = gradeRegistry[state.grade].shortLabel;
     document.getElementById('app-title').textContent = currentSubject === LATIN_RECAP_KEY
         ? `${currentSubjectData.icon} ${cleanName}`
-        : `🎓 ${cleanName} ${gradeLabel} Master`;
+        : `🎓 ${cleanName}${state.grade === 'aw' ? '' : ` · ${gradeLabel}`}`;
     document.title = `${cleanName} (${gradeLabel}) - LernApp`;
 
     document.documentElement.style.setProperty('--primary-color', currentSubjectData.color);
@@ -174,60 +183,30 @@ function updateSubjectUI() {
 
 function toggleSmart() {
     state.smartMode = !state.smartMode;
-    document.querySelectorAll('#toggle-smart, #toggle-smart2').forEach(t => {
-        t.classList.toggle('active', state.smartMode);
-    });
     updateSettingsUI();
     saveState();
 }
 
 function toggleConfetti() {
     state.confetti = !state.confetti;
-    document.getElementById('toggle-confetti').classList.toggle('active', state.confetti);
     updateSettingsUI();
     saveState();
 }
 
 function toggleSkipButton() {
     state.showSkipButton = !state.showSkipButton;
-    document.getElementById('toggle-skip').classList.toggle('active', state.showSkipButton);
     updateSettingsUI();
     saveState();
 }
 
 function updateSettingsUI() {
-    const smartBtns = document.querySelectorAll('#toggle-smart, #toggle-smart2');
-    smartBtns.forEach(btn => btn?.classList.toggle('active', state.smartMode));
-    const confBtn = document.getElementById('toggle-confetti');
-    if (confBtn) confBtn.classList.toggle('active', state.confetti);
-    const skipTgl = document.getElementById('toggle-skip');
-    if (skipTgl) skipTgl.classList.toggle('active', state.showSkipButton);
+    document.getElementById('toggle-smart').setAttribute('aria-pressed', state.smartMode);
+    document.getElementById('toggle-confetti').setAttribute('aria-pressed', state.confetti);
+    document.getElementById('toggle-skip').setAttribute('aria-pressed', state.showSkipButton);
     const quizSkipBtn = document.getElementById('skip-btn');
     if (quizSkipBtn && typeof answered !== 'undefined' && !answered) {
         quizSkipBtn.classList.toggle('hidden', !state.showSkipButton);
     }
-}
-
-function injectMobileStyles() {
-    if (!document.querySelector('meta[name="viewport"]')) {
-        const meta = document.createElement('meta');
-        meta.name = "viewport";
-        meta.content = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no";
-        document.head.appendChild(meta);
-    }
-    const style = document.createElement('style');
-    style.textContent = `
-        @media (max-width: 600px) {
-            :root { --font-size-base: 14px; }
-            .tense-card { padding: 15px !important; }
-            .option-btn { padding: 16px 12px !important; font-size: 1rem !important; min-height: 55px; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; }
-            #options-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
-            #question-text { font-size: 1.2rem !important; line-height: 1.4 !important; }
-            .stat-card { padding: 12px !important; }
-            .feedback-area { padding: 15px !important; }
-        }
-    `;
-    document.head.appendChild(style);
 }
 
 function updateStatsBar() {
