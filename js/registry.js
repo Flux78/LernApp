@@ -4,6 +4,7 @@
 
 const MC_KEY = 'mc';
 const LATIN_RECAP_KEY = 'lat_recap';
+const MATH_BASICS_KEY = 'math_basics';
 
 const schoolRegistry = {
     realschule: 'Realschule',
@@ -18,7 +19,8 @@ const gradeRegistry = {
     '9g': { label: '9. Klasse Gymnasium', shortLabel: '9G', school: 'gymnasium' },
     '10g': { label: '10. Klasse Gymnasium', shortLabel: '10G', school: 'gymnasium' },
     aw: { label: 'Allgemeinbildung', shortLabel: 'AW' },
-    [LATIN_RECAP_KEY]: { label: 'Latein klassenübergreifend', shortLabel: 'Klassenübergreifend' }
+    [LATIN_RECAP_KEY]: { label: 'Latein klassenübergreifend', shortLabel: 'Klassenübergreifend' },
+    [MATH_BASICS_KEY]: { label: 'Mathe-Grundwissen', shortLabel: 'Klassenübergreifend' }
 };
 const DEFAULT_GRADE = '6r';
 
@@ -158,6 +160,8 @@ const subjectRegistry = {
         data: null, questionsCache: {} },
     [LATIN_RECAP_KEY]: { grade: LATIN_RECAP_KEY, key: LATIN_RECAP_KEY, name: 'Latein-Auffrischung', abbr: 'LA', icon: '🏛️', color: '#f59e0b',
         bg: 'url("https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1000&auto=format&fit=crop")',
+        data: null, questionsCache: {} },
+    [MATH_BASICS_KEY]: { grade: MATH_BASICS_KEY, key: MATH_BASICS_KEY, name: 'Mathe-Grundwissen', abbr: 'MA', path: 'math_basics', icon: '🔢', color: '#2563eb',
         data: null, questionsCache: {} },
     phys_10g: { grade: '10g', key: 'phys_10g', name: 'Physik', abbr: 'PH', path: 'phys_10g', icon: '⚛️', color: '#6366f1',
         bg: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000&auto=format&fit=crop")',

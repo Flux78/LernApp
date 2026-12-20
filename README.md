@@ -10,14 +10,16 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 - **🎮 Gamification:** Sammle Punkte, erhöhe deinen Streak und schalte Erfolge (Badges) frei.
 - **⛏️ Minecraft-Belohnungssystem:** Üben in Realschulfächern schaltet Minecraft-Quizfragen frei.
 - **🏛️ Latein-Auffrischung:** Alle Lateinfragen aus 8G, 9G und 10G gemischt oder nach Klasse und Thema üben.
+- **🔢 Mathe-Grundwissen:** Quadrate und Vorzeichen, Dezimalzahlen, Brüche und einfache Terme klassenübergreifend üben.
+- **🔀 Antwortreihenfolge:** Die Antwortoptionen werden bei jeder Anzeige neu gemischt.
 - **📚 Textaufgaben-Training:** Spezialisierte Modi wie "Text Surgeon" oder "Info Jigsaw" zur gezielten Förderung der Lesekompetenz.
-- **📱 Mobile First:** Voll optimiert für die Nutzung auf Smartphones und Tablets.
+- **📱 Mobil üben:** Kompakter Einstieg über „Jetzt üben“, antippbare Hinweise und beim Scrollen erreichbare Quizaktionen.
 - **🔒 Datenschutz:** 100% lokal. Alle Fortschritte werden ausschließlich in deinem Browser (`localStorage`) gespeichert.
 
 ## 📂 Fächerübersicht
 
 ```
-📚 LernApp -- 6.998 Fragen in 46 Fächern und Fragebereichen
+📚 LernApp -- 7.092 Fragen in 47 Fächern und Fragebereichen
 │
 ├── 🏫 6. Klasse Realschule (6r)
 │   ├── 🇬🇧 Englisch         (eng_6r)    485 Fr.
@@ -76,6 +78,7 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │   └── ⚛️ Physik            (phys_10g)    40 Fr.
 │
 ├── ⛏️ Minecraft-Bonus (mc)             181 Fr.
+├── 🔢 Mathe-Grundwissen (math_basics)   94 Fr.
 └── 🧠 Allgemeinwissen (aw)             115 Fr.
 ```
 
@@ -84,6 +87,8 @@ Werken orientiert sich als Profilfach der Wahlpflichtfächergruppe IIIb an den b
 Physik 8R kennzeichnet getrennte Kategorien für [Wärmelehre (Gruppe I)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/physik/wpfg1) und [Optik (Gruppen II/III)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/physik/wpfg2-3). Chemie 10G behandelt gemeinsame Inhalte der Fachlehrpläne [NTG](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/chemie/ch-ntg) und [HG, SG, MuG, WWG und SWG](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/chemie/ch). Latein 10G folgt dem [Fachlehrplan für die 1. oder 2. Fremdsprache](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/latein).
 
 **Latein-Auffrischung** steht neben Minecraft in der Hauptauswahl. Die **618 vorhandenen Lateinfragen** sind in der Gesamtzahl bereits enthalten. Der Fortschritt der Auffrischung wird separat gespeichert.
+
+**Mathe-Grundwissen** steht direkt daneben. Die 94 Aufgaben lassen sich gemischt oder in fünf Themen üben: Potenzen und Vorzeichen, Dezimalprodukte, Brüche, Terme zusammenfassen und Terme multiplizieren. Fachlich orientieren sie sich an den Lernbereichen „Multiplikation und Division rationaler Zahlen“ und „Verbindung der Grundrechenarten bei rationalen Zahlen“ in [Mathematik 6](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik) sowie „Umformen von Termen“ in [Mathematik 7](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik). Der Lernfortschritt wird unabhängig von den Mathefächern der einzelnen Klassen gespeichert.
 
 ## 🛠️ Technik
 Die Anwendung ist eine reine **Single-Page-Application (SPA)**:
@@ -100,10 +105,7 @@ Die [technische Dokumentation](documentation.md) beschreibt das Laden der Fachda
 - Wenn sich die App-Dateien ändern, die Cache-Version in `sw.js` erhöhen. Neue Skripte aus `index.html` auch in die Offline-Liste aufnehmen.
 
 ## 📖 Deployment auf GitHub Pages
-1. Repository auf GitHub hochladen.
-2. Gehe im Repository zu **Settings** > **Pages**.
-3. Wähle unter "Build and deployment" den Branch `main` (oder `master`) und den Ordner `/ (root)`.
-4. Speichern. Nach kurzer Zeit ist die App unter deiner GitHub-URL erreichbar.
+Die [Live-App](https://flux78.github.io/LernApp/) verwendet den Branch `main` und den Ordner `/ (root)`. Für einen Fork unter **Settings → Pages → Build and deployment** die Veröffentlichung aus dem gewünschten Branch und dem Stammordner aktivieren. Ein Build-Schritt ist nicht nötig.
 
 ---
 *Erstellt als interaktive Lernhilfe basierend auf dem bayerischen Lehrplan.*

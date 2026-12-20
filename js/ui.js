@@ -126,6 +126,7 @@ function renderSchoolSelector() {
         container.appendChild(createSubjectButton(MC_KEY, subjectRegistry[MC_KEY], firstRealschuleGrade));
     }
     container.appendChild(createSubjectButton(LATIN_RECAP_KEY, subjectRegistry[LATIN_RECAP_KEY], LATIN_RECAP_KEY));
+    container.appendChild(createSubjectButton(MATH_BASICS_KEY, subjectRegistry[MATH_BASICS_KEY], MATH_BASICS_KEY));
     container.appendChild(createSubjectButton('aw', subjectRegistry.aw, 'aw'));
     document.addEventListener('click', event => {
         const openMenu = container.querySelector('details[open]');
@@ -168,10 +169,11 @@ function updateSubjectUI() {
     if (!currentSubjectData) return;
 
     document.body.classList.toggle('minecraft-mode', currentSubject === MC_KEY);
+    document.body.classList.toggle('math-basics', currentSubject === MATH_BASICS_KEY);
 
     const cleanName = currentSubjectData.name.replace(/\s*\(\d+[a-zA-Z]\)/, '');
     const gradeLabel = gradeRegistry[state.grade].shortLabel;
-    document.getElementById('app-title').textContent = currentSubject === LATIN_RECAP_KEY
+    document.getElementById('app-title').textContent = currentSubject === LATIN_RECAP_KEY || currentSubject === MATH_BASICS_KEY
         ? `${currentSubjectData.icon} ${cleanName}`
         : `🎓 ${cleanName}${state.grade === 'aw' ? '' : ` · ${gradeLabel}`}`;
     document.title = `${cleanName} (${gradeLabel}) - LernApp`;
