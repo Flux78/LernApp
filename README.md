@@ -1,6 +1,6 @@
 # 🎓 Multi-Subject Master
 
-Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für die **6./7. Klasse Realschule** und die **8./9. Klasse Gymnasium**.
+Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für die **6.–8. Klasse Realschule** und die **8.–10. Klasse Gymnasium**.
 
 ## 🚀 Live Demo
 **[App jetzt im Browser öffnen](https://flux78.github.io/LernApp/)**  
@@ -16,7 +16,7 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 ## 📂 Fächerübersicht
 
 ```
-📚 LernApp -- 6.239 Fragen in 28 Fächern
+📚 LernApp -- 6.558 Fragen in 36 Fächern
 │
 ├── 🏫 6. Klasse Realschule (6r)
 │   ├── 🇬🇧 Englisch         (eng_6r)    485 Fr.
@@ -33,7 +33,14 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │   ├── 🏛️ Geschichte        (hist_7r)   203 Fr.
 │   ├── 🌍 Geographie        (geo_7r)    228 Fr.
 │   ├── ⚛️ Physik            (phys_7r)   221 Fr.
-│   └── 🧬 Biologie          (bio_7r)    217 Fr.
+│   ├── 🧬 Biologie          (bio_7r)    217 Fr.
+│   └── 🛠️ Werken            (werk_7r)    40 Fr.
+│
+├── 🏫 8. Klasse Realschule (8r)
+│   ├── 📖 Deutsch          (de_8r)    40 Fr.
+│   ├── 🇬🇧 Englisch        (eng_8r)    40 Fr.
+│   ├── 🔢 Mathematik       (math_8r)    40 Fr.
+│   └── 🛠️ Werken            (werk_8r)    40 Fr.
 │
 ├── 🏫 8. Klasse Gymnasium (8g)
 │   ├── ⚛️ Physik            (phys_8g)   123 Fr.
@@ -53,8 +60,15 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │   ├── 🌍 Geographie        (geo_9g)    177 Fr.
 │   └── 🏛️ Latein            (lat_9g)    237 Fr.
 │
+├── 🏫 10. Klasse Gymnasium (10g)
+│   ├── 📖 Deutsch          (de_10g)    40 Fr.
+│   ├── 🇬🇧 Englisch        (eng_10g)    40 Fr.
+│   └── 🔢 Mathematik       (math_10g)    40 Fr.
+│
 └── 🧠 Allgemeinwissen (aw)             115 Fr.
 ```
+
+Werken orientiert sich als Profilfach der Wahlpflichtfächergruppe IIIb an den bayerischen Fachlehrplänen für [Jahrgangsstufe 7](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/werken) und [Jahrgangsstufe 8](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/werken).
 
 ## 🛠️ Technik
 Die Anwendung ist eine reine **Single-Page-Application (SPA)**:
@@ -63,6 +77,8 @@ Die Anwendung ist eine reine **Single-Page-Application (SPA)**:
 - **Modularität:** Fachinhalte werden effizient per Lazy-Loading nachgeladen.
 
 ### Fragen und Klassenstufen pflegen
+
+In OpenCode starten `/fragen-erweitern` und `/klassenstufe-hinzufuegen` den [Fragen-Workflow](docs/fragen-workflow.md) mit fachlicher Doppelprüfung und Dublettenabgleich.
 
 - Jede Frage unter `subjects/` hat eine feste `id` innerhalb ihrer Kategorie. Neue Fragen bekommen eine neue Nummer (`q1`, `q2`, …); bestehende IDs beim Umsortieren beibehalten und gelöschte IDs nicht wiederverwenden. Nach Änderungen die `questionCounts` im Fachindex aktualisieren.
 - Schulformen und Klassenstufen stehen in `schoolRegistry` und `gradeRegistry` in `js/registry.js`. Die Schulform-Menüs gruppieren die Fächer aus `subjectRegistry` nach Jahrgangsstufe.

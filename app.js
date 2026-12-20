@@ -399,7 +399,7 @@ async function renderStats() {
             <p><strong>Zweck der Datenspeicherung</strong><br>Die lokale Speicherung dient einzig dem Zweck, deinen Lernstand (Punkte, Badges, beantwortete Fragen) über verschiedene Sitzungen hinweg zu erhalten und das adaptive Lernen ("Smart Mode") zu ermöglichen.</p>
             <p><strong>Zustimmung</strong><br>Durch die Nutzung dieser App erklärst du dich mit der lokalen Speicherung deiner Lernfortschritte einverstanden. Du kannst diese Daten jederzeit in den Einstellungen über "Fortschritt zurücksetzen" löschen.</p>
             <div style="margin-top: 20px; font-size: 0.8em; opacity: 0.7; text-align: center;">
-                <p>Inhalte basieren auf dem bayerischen Lehrplan (6R / 8G).<br>Hintergrundbilder von <a href="https://unsplash.com" target="_blank" style="color: var(--primary-color);">Unsplash</a>.<br>Keine Gewähr für die Richtigkeit der Inhalte.</p>
+                <p>Schulische Inhalte orientieren sich am bayerischen <a href="https://www.lehrplanplus.bayern.de/" style="color: var(--primary-color);">LehrplanPLUS</a>.<br>Hintergrundbilder von <a href="https://unsplash.com" target="_blank" style="color: var(--primary-color);">Unsplash</a>.<br>Keine Gewähr für die Richtigkeit der Inhalte.</p>
             </div>
         </div>`;
 
