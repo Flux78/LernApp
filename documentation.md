@@ -1,13 +1,14 @@
 # Dokumentation: Multi-Subject Master
 
 ## 1. Anwendungsbeschreibung
-Der **Multi-Subject Master** ist eine adaptive Lern-App für die 6.–8. Klasse der bayerischen Realschule und die 8.–10. Klasse des bayerischen Gymnasiums. Sie enthält **6.998 Fragen in 46 Fächern und Fragebereichen**.
+Der **Multi-Subject Master** ist eine adaptive Lern-App für die 6.–8. Klasse der bayerischen Realschule und die 8.–10. Klasse des bayerischen Gymnasiums. Sie enthält **7.092 Fragen in 47 Fächern und Fragebereichen**.
 
 Kernaspekte der Anwendung sind:
 - **Adaptivität:** Ein "Smart Mode" passt die Fragenhäufigkeit an den Lernerfolg des Nutzers an.
 - **Gamification:** Belohnungssysteme durch Badges, Streak-Counter und ein spezielles Minecraft-Unlock-System.
 - **Breites Wissen:** Ein klassenstufenunabhängiger Bereich "Allgemeinwissen" ergänzt die schulischen Inhalte.
 - **Latein-Auffrischung:** Alle 618 Lateinfragen aus 8G, 9G und 10G stehen direkt neben Minecraft zur Wiederholung bereit.
+- **Mathe-Grundwissen:** 94 Aufgaben zu Potenzen, Dezimalzahlen, Brüchen und Termen lassen sich gemischt oder nach Thema üben.
 - **Persistenz:** Lokale Speicherung aller Fortschritte ohne Notwendigkeit einer Datenbank-Anbindung.
 
 ## 2. Grobarchitektur
@@ -16,13 +17,13 @@ Die Anwendung folgt einem modularen **Single-Page-Application (SPA)** Ansatz, de
 
 ### Fächer und klassenübergreifende Bereiche
 
-Die [Fächerübersicht in der README](README.md) führt die Bestände je Jahrgangsstufe auf. Minecraft und Allgemeinwissen haben eigene Fragen. Die Latein-Auffrischung nutzt vorhandene Fragen; sie erhöht die Gesamtzahl nicht.
+Die [Fächerübersicht in der README](README.md) führt die Bestände je Jahrgangsstufe auf. Minecraft, Mathe-Grundwissen und Allgemeinwissen haben eigene Fragen. Die Latein-Auffrischung nutzt vorhandene Fragen; sie erhöht die Gesamtzahl nicht.
 
 ### Komponenten-Struktur
 - **Präsentationsschicht (UI):** Gesteuert über `index.html` und CSS-Variablen für themenspezifisches Design.
 - **Steuerung (`app.js`, `js/ui.js`):** Fachwechsel, Navigation, Dashboard und Statistik.
 - **App-Module:** `js/registry.js` registriert die Schulformen, Stufen und Fächer. `js/loader.js` lädt Metadaten und Fragen. `js/state.js` verwaltet den Lernstand; `js/quiz.js` wählt Fragen aus und wertet Antworten aus.
-- **Datenkataloge (`subjects/`):** Jedes Fach ist als Modul in einem eigenen Verzeichnis organisiert (Lazy Loading von Metadaten und Inhalten).
+- **Datenkataloge (`subjects/`):** Fächer und Bereiche mit eigenem Fragenbestand haben ein eigenes Verzeichnis. Metadaten und Fragen werden bei Bedarf geladen.
 - **Speicherschicht:** `localStorage` speichert Lernfortschritt. Der Service Worker `sw.js` hält App-Dateien und bereits geladene Fragen für die Offline-Nutzung vor.
 
 ### Dateistruktur der Fach-Module
@@ -101,7 +102,7 @@ flowchart TD
     PickQuestion -- Ja --> WeightedPick[Gewichtete Auswahl: <br/>Häufig falsche Fragen öfter]
     PickQuestion -- Nein --> RandomPick[Einfache Zufallsauswahl]
     
-    WeightedPick --> Display[Frage & Optionen rendern]
+    WeightedPick --> Display[Antwortoptionen mischen und Frage anzeigen]
     RandomPick --> Display
     
     Display --> Answer[Nutzer antwortet]
@@ -113,9 +114,14 @@ flowchart TD
     Success --> Save[State & Stats speichern]
     Fail --> Save
     
-    Save --> Next[Nächste Frage oder Ende]
-    Next --> PickQuestion
+    Save --> Next{Weiter oder Beenden?}
+    Next -- Weiter --> PickQuestion
+    Next -- Beenden --> RenderSubject
 ```
+
+Beim Rendern mischt `renderAnswerOptions()` eine Kopie der Antworten. Die richtige Antwort wird zuvor über den gespeicherten Index `correct` ermittelt; Fragen-IDs und Antwortlisten im Katalog bleiben unverändert. Bei Textaufgaben wird die jeweils für den Modus vorgesehene Liste gemischt.
+
+Die Üben-Ansicht startet ein gemischtes Quiz über „Jetzt üben“ oder ein Themenquiz über die Themenkarte. Punkte, Quote, Streak und Level stehen unter „Dein Fortschritt“. Im Quiz bleiben die Aktionen im Kopf beim Scrollen erreichbar; „Weiter“ erscheint unter der Rückmeldung.
 
 ### Datenfluss beim Speichern
 1.  **Ergebniserfassung:** Bei jeder Antwort wird das `questionStats`-Objekt im aktuellen `state` aktualisiert.
@@ -130,7 +136,8 @@ flowchart TD
   - Ermöglicht eine ausgewogene Abfrage: schwere Fragen öfter, leichte seltener aber regelmäßig zur Motivationserhaltung
 - **Minecraft-Belohnung:** Der Zugang wird nach mindestens zehn beantworteten Fragen in einem Realschulfach freigeschaltet. Die Zahl der verfügbaren Bonusfragen richtet sich nach den beantworteten Fragen in Realschulfächern und dem Verhältnis der Fragenbestände.
 - **Latein-Auffrischung:** Der gemischte Modus lädt alle Lateinkategorien. Die Themenkarten tragen die ursprüngliche Klassenstufe und laden jeweils nur die ausgewählte Kategorie.
-- **Schulform-Menüs:** Realschule (6R, 7R, 8R) und Gymnasium (8G, 9G, 10G) gruppieren ihre Fächer nach Klassenstufe. Minecraft, Latein-Auffrischung und Allgemeinwissen stehen daneben in der Hauptauswahl.
+- **Mathe-Grundwissen:** Der Bereich nutzt eigene Aufgaben aus `subjects/math_basics/`. Der gemischte Modus umfasst alle fünf Themen; der Lernfortschritt liegt separat unter `lernapp_math_basics`.
+- **Schulform-Menüs:** Realschule (6R, 7R, 8R) und Gymnasium (8G, 9G, 10G) gruppieren ihre Fächer nach Klassenstufe. Minecraft, Latein-Auffrischung, Mathe-Grundwissen und Allgemeinwissen stehen daneben in der Hauptauswahl.
 - **Textaufgaben-Mastery:** Ein dediziertes System zur Förderung der Lesekompetenz in MINT-Fächern. Es nutzt spezialisierte Sub-Modi:
     - *Text Surgeon:* Filtert "Rauschen" (irrelevante Story-Infos) aus Aufgaben.
     - *Question Hunter:* Trainiert das Erkennen der Zielsetzung.
