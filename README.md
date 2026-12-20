@@ -16,7 +16,7 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 ## 📂 Fächerübersicht
 
 ```
-📚 LernApp -- 6.558 Fragen in 36 Fächern
+📚 LernApp -- 6.998 Fragen in 46 Fächern
 │
 ├── 🏫 6. Klasse Realschule (6r)
 │   ├── 🇬🇧 Englisch         (eng_6r)    485 Fr.
@@ -40,6 +40,10 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │   ├── 📖 Deutsch          (de_8r)    40 Fr.
 │   ├── 🇬🇧 Englisch        (eng_8r)    40 Fr.
 │   ├── 🔢 Mathematik       (math_8r)    40 Fr.
+│   ├── 🏛️ Geschichte        (hist_8r)    40 Fr.
+│   ├── 🌍 Geographie        (geo_8r)     40 Fr.
+│   ├── ⚛️ Physik            (phys_8r)    40 Fr.
+│   ├── 🧬 Biologie          (bio_8r)     40 Fr.
 │   └── 🛠️ Werken            (werk_8r)    40 Fr.
 │
 ├── 🏫 8. Klasse Gymnasium (8g)
@@ -63,12 +67,20 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 ├── 🏫 10. Klasse Gymnasium (10g)
 │   ├── 📖 Deutsch          (de_10g)    40 Fr.
 │   ├── 🇬🇧 Englisch        (eng_10g)    40 Fr.
-│   └── 🔢 Mathematik       (math_10g)    40 Fr.
+│   ├── 🔢 Mathematik       (math_10g)    40 Fr.
+│   ├── 🧬 Biologie          (bio_10g)     40 Fr.
+│   ├── 🧪 Chemie            (chem_10g)    40 Fr.
+│   ├── 🏛️ Geschichte        (hist_10g)    40 Fr.
+│   ├── 🌍 Geographie        (geo_10g)     40 Fr.
+│   ├── 🏛️ Latein            (lat_10g)     80 Fr.
+│   └── ⚛️ Physik            (phys_10g)    40 Fr.
 │
 └── 🧠 Allgemeinwissen (aw)             115 Fr.
 ```
 
 Werken orientiert sich als Profilfach der Wahlpflichtfächergruppe IIIb an den bayerischen Fachlehrplänen für [Jahrgangsstufe 7](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/werken) und [Jahrgangsstufe 8](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/werken).
+
+Physik 8R kennzeichnet getrennte Kategorien für [Wärmelehre (Gruppe I)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/physik/wpfg1) und [Optik (Gruppen II/III)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/physik/wpfg2-3). Chemie 10G behandelt gemeinsame Inhalte der Fachlehrpläne [NTG](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/chemie/ch-ntg) und [HG, SG, MuG, WWG und SWG](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/chemie/ch). Latein 10G folgt dem [Fachlehrplan für die 1. oder 2. Fremdsprache](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/latein).
 
 ## 🛠️ Technik
 Die Anwendung ist eine reine **Single-Page-Application (SPA)**:
