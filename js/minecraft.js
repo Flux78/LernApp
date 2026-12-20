@@ -2,9 +2,7 @@
 // LERNAPP - Minecraft Belohnungssystem
 // ============================================
 
-function getMinecraftStatus() {
-    if (!isRealschule(state.grade)) return { unlocked: true, unlockedCount: 999, percent: 100 };
-
+function getMinecraftStatus({ unlockQuestions = true } = {}) {
     let totalOtherAnswers = 0;
     let anySubjectReachedTen = false;
     const totalPossibleMinecraft = getSubjectQuestionCount(subjectRegistry[MC_KEY]);
@@ -39,7 +37,7 @@ function getMinecraftStatus() {
     }
     unlockedCount = Math.min(unlockedCount, totalPossibleMinecraft);
 
-    if (currentSubject === MC_KEY) {
+    if (currentSubject === MC_KEY && unlockQuestions) {
         if (state.unlockedQuestionIds.length < unlockedCount) {
             let allPossibleKeys = [];
             const mcRegistry = subjectRegistry[MC_KEY];

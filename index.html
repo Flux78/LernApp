@@ -120,10 +120,74 @@
             font-size: 1.5em;
         }
         
-        #subject-selector {
+        #school-selector {
+            position: relative;
             display: flex;
-            gap: 8px;
             flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .school-menu {
+            max-width: 100%;
+        }
+
+        .school-menu summary {
+            list-style: none;
+        }
+
+        .school-menu summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .school-menu summary::after {
+            content: '';
+            display: inline-block;
+            width: 0.45em;
+            height: 0.45em;
+            margin: 0 0 0.2em 0.7em;
+            border: solid currentColor;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .school-menu[open] summary::after {
+            transform: rotate(225deg);
+            margin-bottom: 0;
+        }
+
+        .school-choices {
+            position: absolute;
+            z-index: 5;
+            top: 100%;
+            inset-inline: 0;
+            width: min(100%, 34rem);
+            margin-inline: auto;
+            display: grid;
+            gap: 12px;
+            margin-top: 8px;
+            padding: 8px;
+            max-height: min(55vh, 26rem);
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-card);
+            background: var(--card-bg);
+        }
+
+        .school-choices fieldset {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            min-width: 0;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-card);
+        }
+
+        .school-choices legend {
+            padding: 0 4px;
+            font-weight: bold;
         }
         
         .subject-btn {
@@ -219,9 +283,10 @@
             gap: 5px;
         }
 
-        .grade-info {
+        .school-navigation {
             text-align: center;
-            padding: 10px;
+            padding: 12px;
+            margin-bottom: 20px;
             background-color: var(--card-bg);
             border-radius: 8px;
             border-radius: var(--border-radius-card); /* Fancier: abgerundet */
@@ -896,12 +961,9 @@
             </div>
         </header>
 
-        <div class="grade-info" style="display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 15px; margin-bottom: 20px;">
-            <span style="font-weight: bold; opacity: 0.7;">Klassenstufe wählen:</span>
-            <div id="grade-selector" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;" role="radiogroup" aria-label="Klassenstufe"></div>
-        </div>
-
-        <div id="subject-selector" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;"></div>
+        <nav class="school-navigation" aria-label="Schulform und Fach">
+            <div id="school-selector"></div>
+        </nav>
 
         <div id="subject-points-legend" class="subject-points-legend"></div>
 
