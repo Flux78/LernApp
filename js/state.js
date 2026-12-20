@@ -25,16 +25,11 @@ async function initializeState() {
         console.error("[LernApp] Fach nicht in Registry:", currentSubject);
         return;
     }
-    if (!registry.data) {
-        try {
-            const scriptPath = `./subjects/${registry.path}/index.js`;
-            const varName = `__subjectData_${registry.path}_index`;
-            await loadScript(scriptPath);
-            registry.data = window[varName];
-        } catch (e) {
-            console.error(`[LernApp] FEHLER beim Laden der Metadaten für "${registry.name}":`, e);
-            return;
-        }
+    try {
+        await loadSubjectIndex(registry);
+    } catch (e) {
+        console.error(`[LernApp] FEHLER beim Laden der Metadaten für "${registry.name}":`, e);
+        return;
     }
     if (activeState !== state || subject !== currentSubject) return;
     currentSubjectData = registry.data;

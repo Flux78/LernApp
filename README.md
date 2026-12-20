@@ -8,7 +8,8 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 ## ✨ Kern-Features
 - **🧠 Smart Mode:** Ein adaptiver Algorithmus passt die Fragenhäufigkeit an den Lernerfolg an. Schwere Fragen erscheinen öfter, bereits beherrschte seltener.
 - **🎮 Gamification:** Sammle Punkte, erhöhe deinen Streak und schalte Erfolge (Badges) frei.
-- **⛏️ Minecraft-Belohnungssystem:** Fleißiges Lernen in Schulfächern schaltet exklusive Minecraft-Quizfragen frei (für die 6. Klasse).
+- **⛏️ Minecraft-Belohnungssystem:** Üben in Realschulfächern schaltet Minecraft-Quizfragen frei.
+- **🏛️ Latein-Auffrischung:** Alle Lateinfragen aus 8G, 9G und 10G gemischt oder nach Klasse und Thema üben.
 - **📚 Textaufgaben-Training:** Spezialisierte Modi wie "Text Surgeon" oder "Info Jigsaw" zur gezielten Förderung der Lesekompetenz.
 - **📱 Mobile First:** Voll optimiert für die Nutzung auf Smartphones und Tablets.
 - **🔒 Datenschutz:** 100% lokal. Alle Fortschritte werden ausschließlich in deinem Browser (`localStorage`) gespeichert.
@@ -16,15 +17,14 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 ## 📂 Fächerübersicht
 
 ```
-📚 LernApp -- 6.998 Fragen in 46 Fächern
+📚 LernApp -- 6.998 Fragen in 46 Fächern und Fragebereichen
 │
 ├── 🏫 6. Klasse Realschule (6r)
 │   ├── 🇬🇧 Englisch         (eng_6r)    485 Fr.
 │   ├── 🔢 Mathematik        (math_6r)   189 Fr.
 │   ├── 📖 Deutsch           (de_6r)     197 Fr.
 │   ├── 🏛️ Geschichte        (hist_6r)   160 Fr.
-│   ├── 🌍 Geographie        (geo_6r)    266 Fr.
-│   └── ⛏️ Minecraft-Bonus   (mc)        181 Fr.
+│   └── 🌍 Geographie        (geo_6r)    266 Fr.
 │
 ├── 🏫 7. Klasse Realschule (7r)
 │   ├── 🇬🇧 Englisch         (eng_7r)    215 Fr.
@@ -54,7 +54,7 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │   └── 🏛️ Latein            (lat_8g)    301 Fr.
 │
 ├── 🏫 9. Klasse Gymnasium (9g)
-│   ├── 🇬🇧 Englisch         (eng_9g)    296 Fr.
+│   ├── 🇬🇧 Englisch         (eng_9g)    295 Fr.
 │   ├── 🔢 Mathematik        (math_9g)   290 Fr.
 │   ├── 📖 Deutsch           (de_9g)     225 Fr.
 │   ├── ⚛️ Physik            (phys_9g)   271 Fr.
@@ -75,12 +75,15 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │   ├── 🏛️ Latein            (lat_10g)     80 Fr.
 │   └── ⚛️ Physik            (phys_10g)    40 Fr.
 │
+├── ⛏️ Minecraft-Bonus (mc)             181 Fr.
 └── 🧠 Allgemeinwissen (aw)             115 Fr.
 ```
 
 Werken orientiert sich als Profilfach der Wahlpflichtfächergruppe IIIb an den bayerischen Fachlehrplänen für [Jahrgangsstufe 7](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/werken) und [Jahrgangsstufe 8](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/werken).
 
 Physik 8R kennzeichnet getrennte Kategorien für [Wärmelehre (Gruppe I)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/physik/wpfg1) und [Optik (Gruppen II/III)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/physik/wpfg2-3). Chemie 10G behandelt gemeinsame Inhalte der Fachlehrpläne [NTG](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/chemie/ch-ntg) und [HG, SG, MuG, WWG und SWG](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/chemie/ch). Latein 10G folgt dem [Fachlehrplan für die 1. oder 2. Fremdsprache](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/latein).
+
+**Latein-Auffrischung** steht neben Minecraft in der Hauptauswahl. Die **618 vorhandenen Lateinfragen** sind in der Gesamtzahl bereits enthalten. Der Fortschritt der Auffrischung wird separat gespeichert.
 
 ## 🛠️ Technik
 Die Anwendung ist eine reine **Single-Page-Application (SPA)**:
@@ -90,7 +93,7 @@ Die Anwendung ist eine reine **Single-Page-Application (SPA)**:
 
 ### Fragen und Klassenstufen pflegen
 
-In OpenCode starten `/fragen-erweitern` und `/klassenstufe-hinzufuegen` den [Fragen-Workflow](docs/fragen-workflow.md) mit fachlicher Doppelprüfung und Dublettenabgleich.
+Die [technische Dokumentation](documentation.md) beschreibt das Laden der Fachdaten und die Pflege des Fragenbestands.
 
 - Jede Frage unter `subjects/` hat eine feste `id` innerhalb ihrer Kategorie. Neue Fragen bekommen eine neue Nummer (`q1`, `q2`, …); bestehende IDs beim Umsortieren beibehalten und gelöschte IDs nicht wiederverwenden. Nach Änderungen die `questionCounts` im Fachindex aktualisieren.
 - Schulformen und Klassenstufen stehen in `schoolRegistry` und `gradeRegistry` in `js/registry.js`. Die Schulform-Menüs gruppieren die Fächer aus `subjectRegistry` nach Jahrgangsstufe.

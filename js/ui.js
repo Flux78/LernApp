@@ -116,6 +116,7 @@ function renderSchoolSelector() {
     if (firstRealschuleGrade) {
         container.appendChild(createSubjectButton(MC_KEY, subjectRegistry[MC_KEY], firstRealschuleGrade));
     }
+    container.appendChild(createSubjectButton(LATIN_RECAP_KEY, subjectRegistry[LATIN_RECAP_KEY], LATIN_RECAP_KEY));
     container.appendChild(createSubjectButton('aw', subjectRegistry.aw, 'aw'));
     document.addEventListener('click', event => {
         const openMenu = container.querySelector('details[open]');
@@ -161,7 +162,9 @@ function updateSubjectUI() {
 
     const cleanName = currentSubjectData.name.replace(/\s*\(\d+[a-zA-Z]\)/, '');
     const gradeLabel = gradeRegistry[state.grade].shortLabel;
-    document.getElementById('app-title').textContent = `🎓 ${cleanName} ${gradeLabel} Master`;
+    document.getElementById('app-title').textContent = currentSubject === LATIN_RECAP_KEY
+        ? `${currentSubjectData.icon} ${cleanName}`
+        : `🎓 ${cleanName} ${gradeLabel} Master`;
     document.title = `${cleanName} (${gradeLabel}) - LernApp`;
 
     document.documentElement.style.setProperty('--primary-color', currentSubjectData.color);
