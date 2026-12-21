@@ -19,7 +19,7 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 ## 📂 Fächerübersicht
 
 ```
-📚 LernApp -- 7.092 Fragen in 47 Fächern und Fragebereichen
+📚 LernApp -- 7.148 Fragen in 47 Fächern und Fragebereichen
 │
 ├── 🏫 6. Klasse Realschule (6r)
 │   ├── 🇬🇧 Englisch         (eng_6r)    485 Fr.
@@ -78,7 +78,7 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │   └── ⚛️ Physik            (phys_10g)    40 Fr.
 │
 ├── ⛏️ Minecraft-Bonus (mc)             181 Fr.
-├── 🔢 Mathe-Grundwissen (math_basics)   94 Fr.
+├── 🔢 Mathe-Grundwissen (math_basics)  150 Fr.
 └── 🧠 Allgemeinwissen (aw)             115 Fr.
 ```
 
@@ -88,7 +88,7 @@ Physik 8R kennzeichnet getrennte Kategorien für [Wärmelehre (Gruppe I)](https:
 
 **Latein-Auffrischung** steht neben Minecraft in der Hauptauswahl. Die **618 vorhandenen Lateinfragen** sind in der Gesamtzahl bereits enthalten. Der Fortschritt der Auffrischung wird separat gespeichert.
 
-**Mathe-Grundwissen** steht direkt daneben. Die 94 Aufgaben lassen sich gemischt oder in fünf Themen üben: Potenzen und Vorzeichen, Dezimalprodukte, Brüche, Terme zusammenfassen und Terme multiplizieren. Fachlich orientieren sie sich an den Lernbereichen „Multiplikation und Division rationaler Zahlen“ und „Verbindung der Grundrechenarten bei rationalen Zahlen“ in [Mathematik 6](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik) sowie „Umformen von Termen“ in [Mathematik 7](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik). Der Lernfortschritt wird unabhängig von den Mathefächern der einzelnen Klassen gespeichert.
+**Mathe-Grundwissen** steht direkt daneben. Die 150 Aufgaben lassen sich klassenübergreifend gemischt oder in neun Themen üben. Neben Potenzen, Dezimalprodukten, Brüchen und Termen stehen Prozente und Einheiten, Zuordnungen und Gleichungen, Geometrie und Daten sowie Terme und Funktionen ab Klasse 8 zur Auswahl. Die bisherigen Aufgaben orientieren sich an [Mathematik 6](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik) und [Mathematik 7](https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik) des Gymnasiums. Die Realschul-Erweiterung folgt den Lernbereichen „Rationale Zahlen“ und „Direkte Proportionalität“ in [Mathematik 6](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/6/mathematik), „Terme, Gleichungen und Ungleichungen“, „Proportionalitäten“ und „Auswertung von Daten“ in [Mathematik 7 (I)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/mathematik/wpfg1) sowie „Terme, Gleichungen und Ungleichungen“, „Bruchterme und Bruchgleichungen“ und „Funktionen“ in [Mathematik 8 (I)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/mathematik/wpfg1) und [Mathematik 8 (II/III)](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/mathematik/wpfg2-3). Der Lernfortschritt wird unabhängig von den Mathefächern der einzelnen Klassen gespeichert.
 
 ## 🛠️ Technik
 Die Anwendung ist eine reine **Single-Page-Application (SPA)**:

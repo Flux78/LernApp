@@ -1,14 +1,14 @@
 # Dokumentation: Multi-Subject Master
 
 ## 1. Anwendungsbeschreibung
-Der **Multi-Subject Master** ist eine adaptive Lern-App für die 6.–8. Klasse der bayerischen Realschule und die 8.–10. Klasse des bayerischen Gymnasiums. Sie enthält **7.092 Fragen in 47 Fächern und Fragebereichen**.
+Der **Multi-Subject Master** ist eine adaptive Lern-App für die 6.–8. Klasse der bayerischen Realschule und die 8.–10. Klasse des bayerischen Gymnasiums. Sie enthält **7.148 Fragen in 47 Fächern und Fragebereichen**.
 
 Kernaspekte der Anwendung sind:
 - **Adaptivität:** Ein "Smart Mode" passt die Fragenhäufigkeit an den Lernerfolg des Nutzers an.
 - **Gamification:** Belohnungssysteme durch Badges, Streak-Counter und ein spezielles Minecraft-Unlock-System.
 - **Breites Wissen:** Ein klassenstufenunabhängiger Bereich "Allgemeinwissen" ergänzt die schulischen Inhalte.
 - **Latein-Auffrischung:** Alle 618 Lateinfragen aus 8G, 9G und 10G stehen direkt neben Minecraft zur Wiederholung bereit.
-- **Mathe-Grundwissen:** 94 Aufgaben zu Potenzen, Dezimalzahlen, Brüchen und Termen lassen sich gemischt oder nach Thema üben.
+- **Mathe-Grundwissen:** 150 Aufgaben zu Rechenfertigkeiten, Termen, Prozenten, Zuordnungen, Geometrie, Daten und linearen Funktionen lassen sich klassenübergreifend gemischt oder nach Thema üben.
 - **Persistenz:** Lokale Speicherung aller Fortschritte ohne Notwendigkeit einer Datenbank-Anbindung.
 
 ## 2. Grobarchitektur
@@ -136,7 +136,7 @@ Die Üben-Ansicht startet ein gemischtes Quiz über „Jetzt üben“ oder ein T
   - Ermöglicht eine ausgewogene Abfrage: schwere Fragen öfter, leichte seltener aber regelmäßig zur Motivationserhaltung
 - **Minecraft-Belohnung:** Der Zugang wird nach mindestens zehn beantworteten Fragen in einem Realschulfach freigeschaltet. Die Zahl der verfügbaren Bonusfragen richtet sich nach den beantworteten Fragen in Realschulfächern und dem Verhältnis der Fragenbestände.
 - **Latein-Auffrischung:** Der gemischte Modus lädt alle Lateinkategorien. Die Themenkarten tragen die ursprüngliche Klassenstufe und laden jeweils nur die ausgewählte Kategorie.
-- **Mathe-Grundwissen:** Der Bereich nutzt eigene Aufgaben aus `subjects/math_basics/`. Der gemischte Modus umfasst alle fünf Themen; der Lernfortschritt liegt separat unter `lernapp_math_basics`. Der Karopapier-Hintergrund wird in `index.html` per CSS gezeichnet und benötigt keine externe Bilddatei.
+- **Mathe-Grundwissen:** Der Bereich nutzt eigene Aufgaben aus `subjects/math_basics/`. Der gemischte Modus umfasst alle neun Themen und die Aufgaben aus Realschule und Gymnasium ohne Trennung nach Klassenstufe. Der Lernfortschritt liegt separat unter `lernapp_math_basics`. Der Karopapier-Hintergrund wird in `index.html` per CSS gezeichnet und benötigt keine externe Bilddatei.
 - **Schulform-Menüs:** Realschule (6R, 7R, 8R) und Gymnasium (8G, 9G, 10G) gruppieren ihre Fächer nach Klassenstufe. Minecraft, Latein-Auffrischung, Mathe-Grundwissen und Allgemeinwissen stehen daneben in der Hauptauswahl.
 - **Textaufgaben-Mastery:** Ein dediziertes System zur Förderung der Lesekompetenz in MINT-Fächern. Es nutzt spezialisierte Sub-Modi:
     - *Text Surgeon:* Filtert "Rauschen" (irrelevante Story-Infos) aus Aufgaben.
