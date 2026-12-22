@@ -2,10 +2,35 @@
 // LERNAPP - UI-Funktionen
 // ============================================
 
+function showToast(message, type = 'info', duration = 3500) {
+    const container = document.getElementById('toast-container');
+    if (!container) {
+        alert(message);
+        return;
+    }
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.remove();
+    }, duration);
+}
+
+function initDesktopProgress() {
+    const details = document.getElementById('study-progress');
+    if (details && window.matchMedia('(min-width: 900px)').matches) {
+        details.open = true;
+    }
+}
+
 function showPanel(id) {
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     const target = document.getElementById(id);
     if (target) target.classList.add('active');
+
+    document.body.classList.toggle('quiz-active', id === 'learn');
 
     document.querySelectorAll('.nav-tab[role="tab"]').forEach(tab => {
         const isActive = tab.dataset.panel === id;
@@ -68,7 +93,7 @@ function renderSchoolSelector() {
         if (menu) button.setAttribute('aria-label', `${button.textContent}, ${gradeRegistry[grade].label}`);
         button.onclick = () => {
             if (key === MC_KEY && !getMinecraftStatus({ unlockQuestions: false }).unlocked) {
-                alert('Beantworte zuerst mindestens 10 Fragen in einem Realschulfach, um Minecraft freizuschalten.');
+                showToast('Beantworte zuerst mindestens 10 Fragen in einem Realschulfach, um Minecraft freizuschalten.', 'warning');
                 return;
             }
             if (menu) {

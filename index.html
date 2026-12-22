@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LernApp - Lernen mit KI</title>
+    <title>LernApp – Adaptives Lernen</title>
     <link rel="manifest" href="manifest.json" id="manifest-link">
     <script>
         // Manifest nur bei http/https laden (nicht file://)
@@ -69,7 +69,7 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             transition: background-color 0.3s, color 0.3s;
@@ -135,6 +135,10 @@
             :root {
                 --action-color: color-mix(in srgb, var(--primary-color) 45%, black);
                 --accent-surface: color-mix(in srgb, var(--primary-color) 10%, var(--card-bg));
+            }
+            [data-theme="dark"] {
+                --action-color: color-mix(in srgb, var(--primary-color) 85%, white);
+                --accent-surface: color-mix(in srgb, var(--primary-color) 16%, var(--card-bg));
             }
         }
 
@@ -990,6 +994,154 @@
             color: transparent !important;
             border-color: transparent !important;
         }
+
+        /* Fokus-Modus während einer laufenden Quiz-Session */
+        body.quiz-active .school-navigation,
+        body.quiz-active .nav-tabs {
+            display: none;
+        }
+
+        .session-progress-text {
+            font-size: 0.8em;
+            font-weight: 600;
+            opacity: 0.75;
+            white-space: nowrap;
+        }
+
+        #next-btn {
+            position: sticky;
+            bottom: 12px;
+            z-index: 20;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .settings-reset.confirming {
+            background: var(--error);
+            color: #fff;
+            border-color: var(--error);
+            font-weight: 600;
+        }
+
+        /* Toast-Benachrichtigungen (Ersatz für alert()) */
+        .toast-container {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: min(calc(100% - 24px), 420px);
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            pointer-events: auto;
+            animation: toast-in 0.22s ease-out;
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.warning { border-left-color: var(--warning); }
+        .toast.error { border-left-color: var(--error); }
+
+        @keyframes toast-in {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toast { animation: none; }
+        }
+
+        /* Statistik-Ansicht (aus Inline-Styles in app.js ausgelagert) */
+        .stats-section-title {
+            margin: 25px 0 15px;
+        }
+
+        .stats-category-card {
+            background: var(--card-hover, var(--accent-surface));
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--cat-color, var(--primary-color));
+        }
+
+        .stats-category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .stats-category-rate {
+            color: var(--cat-color, var(--primary-color));
+            font-weight: 700;
+        }
+
+        .stats-category-meta {
+            font-size: 0.85em;
+            opacity: 0.75;
+        }
+
+        .stats-footer {
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85em;
+            text-align: left;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .stats-footer h3 {
+            margin-bottom: 10px;
+        }
+
+        .stats-footer p + p {
+            margin-top: 15px;
+        }
+
+        .stats-footer a {
+            color: var(--primary-color);
+        }
+
+        .stats-footer-meta {
+            margin-top: 20px;
+            font-size: 0.85em;
+            opacity: 0.75;
+            text-align: center;
+        }
+
+        .stats-empty {
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        .question-loading-text {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .kb-hint {
+            display: inline-block;
+            font-size: 0.72em;
+            opacity: 0.55;
+            margin-left: 6px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .kb-hint { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -1014,7 +1166,7 @@
                     <button type="button" class="end-btn settings-action" onclick="exportProgress()">⬇️ Fortschritt exportieren</button>
                     <button type="button" class="end-btn settings-action" onclick="document.getElementById('importFileInput').click()">⬆️ Fortschritt importieren</button>
                     <input type="file" id="importFileInput" accept=".json" hidden onchange="importProgress(event)">
-                    <button type="button" class="end-btn settings-action settings-reset" onclick="resetProgress()">🗑️ Aktuelles Fach zurücksetzen</button>
+                    <button type="button" class="end-btn settings-action settings-reset" id="reset-progress-btn" onclick="resetProgressUI()">🗑️ Aktuelles Fach zurücksetzen</button>
                 </div>
                 <button type="button" class="theme-toggle" id="theme-btn" onclick="toggleTheme()" aria-label="Dunkles Design aktivieren">🌙</button>
             </div>
@@ -1036,7 +1188,7 @@
                 <button type="button" class="next-btn" id="mixed-start-button" onclick="startMixedSession()" aria-describedby="mixed-description">Jetzt üben <span class="study-start-star" aria-hidden="true">✦</span></button>
                 <p id="mixed-description"></p>
             </div>
-            <details class="study-progress">
+            <details class="study-progress" id="study-progress">
                 <summary>Dein Fortschritt</summary>
                 <div class="stats-bar">
                     <div class="stat">
@@ -1071,6 +1223,7 @@
                         <div class="session-progress-container" role="progressbar" aria-label="Sitzungsfortschritt" aria-valuenow="0">
                             <div id="session-progress-fill" class="session-progress-fill"></div>
                         </div>
+                        <span id="session-progress-text" class="session-progress-text" aria-live="polite">0</span>
                     </div>
                     <div class="quiz-actions">
                         <button type="button" class="end-btn" id="skip-btn" onclick="skipQuestion()">Überspringen</button>
@@ -1087,20 +1240,22 @@
                     <div id="feedback-title"></div>
                     <div id="feedback-text"></div>
                 </div>
-                <button type="button" class="next-btn hidden" id="next-btn" onclick="nextQuestion()">Weiter →</button>
+                <button type="button" class="next-btn hidden" id="next-btn" onclick="nextQuestion()">Weiter → <span class="kb-hint" aria-hidden="true">[Enter]</span></button>
             </div>
         </div>
         <!-- Stats Panel -->
         <div class="panel" id="stats">
             <div class="quiz-container">
                 <div id="stats-content">
-                    <p style="text-align: center; opacity: 0.7;">Noch keine Statistiken verfügbar.</p>
+                    <p class="stats-empty">Noch keine Statistiken verfügbar.</p>
                 </div>
             </div>
         </div>
         </main>
 
     </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <!-- Main App (Subject-Dateien werden dynamisch per Script-Tag nachgeladen) -->
     <script src="js/registry.js"></script>

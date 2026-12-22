@@ -36,7 +36,7 @@ function exportProgress() {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 
-    alert('Lernfortschritt erfolgreich exportiert als lernapp_progress.json!');
+    showToast('Lernfortschritt erfolgreich exportiert als lernapp_progress.json!', 'success');
 }
 
 function importProgress(event) {
@@ -67,13 +67,13 @@ function importProgress(event) {
                     localStorage.setItem(key, JSON.stringify(data));
                 });
 
-                alert('Lernfortschritt erfolgreich importiert! Die App wird neu geladen.');
-                location.reload();
+                showToast('Lernfortschritt erfolgreich importiert! Die App wird neu geladen.', 'success');
+                setTimeout(() => location.reload(), 900);
             } else {
-                alert('Fehler: Ungültiges Import-Dateiformat. Die Datei muss "global" und "subjects" enthalten.');
+                showToast('Fehler: Ungültiges Import-Dateiformat ("global" und "subjects" fehlen).', 'error', 5000);
             }
         } catch (error) {
-            alert('Fehler beim Lesen oder Parsen der Datei: ' + error.message);
+            showToast('Fehler beim Lesen oder Parsen der Datei: ' + error.message, 'error', 5000);
         } finally {
             event.target.value = '';
         }

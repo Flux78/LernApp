@@ -181,7 +181,7 @@ function renderDashboard() {
         `;
         card.onclick = () => {
             if (isCategoryLocked) {
-                alert("Lerne erst in anderen Fächern weiter, um Fragen in dieser Minecraft-Kategorie freizuschalten!");
+                showToast('Lerne erst in anderen Fächern weiter, um Fragen in dieser Minecraft-Kategorie freizuschalten!', 'warning');
                 return;
             }
             startCategorySession(key);
@@ -361,7 +361,7 @@ async function renderStats() {
             </div>`;
     }
 
-    html += '<h3 style="margin: 25px 0 15px;">Nach Kategorie</h3>';
+    html += '<h3 class="stats-section-title">Nach Kategorie</h3>';
 
     Object.entries(subjData.categories).forEach(([key, category]) => {
         const stats = state.categories[key] || { correct: 0, total: 0 };
@@ -369,24 +369,24 @@ async function renderStats() {
         const categoryTotalQuestions = statsRegistry.questionsCache[key]?.length ?? subjData.questionCounts?.[key] ?? 0;
 
         html += `
-            <div style="background: var(--card-hover); padding: 15px; border-radius: 12px; margin-bottom: 12px; border-left: 4px solid ${category.color}">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div class="stats-category-card" style="--cat-color: ${category.color}">
+                <div class="stats-category-header">
                     <div><strong>${category.name}</strong></div>
-                    <span style="color: ${category.color}; font-weight: bold;">${cRate}%</span>
+                    <span class="stats-category-rate">${cRate}%</span>
                 </div>
-                <div style="font-size: 0.85em; color: var(--text-light);">${stats.correct}/${stats.total} von ${categoryTotalQuestions} verfügbar</div>
+                <div class="stats-category-meta">${stats.correct}/${stats.total} von ${categoryTotalQuestions} verfügbar</div>
             </div>`;
     });
 
     html += `
-        <div style="margin-top: 40px; padding: 20px; border-top: 1px solid var(--border-color); font-size: 0.85em; text-align: left; line-height: 1.6; opacity: 0.9;">
-            <h3 style="margin-bottom: 10px;">📩 Kontakt & Datenschutz</h3>
-            <p><strong>Kontakt</strong><br>Bei Fragen oder Anregungen wende dich an:<br>Alias: Flux78<br>E-Mail: <a href="mailto:flux78.ferry499@silomails.com" style="color: var(--primary-color);">flux78.ferry499@silomails.com</a></p>
-            <p style="margin-top: 15px;"><strong>Datenschutzerklärung</strong><br>Diese Anwendung ist eine rein clientseitige Web-App. Es werden <strong>keine personenbezogenen Daten auf einem Server gespeichert oder erhoben</strong>. Sämtliche Lernfortschritte, Statistiken und Einstellungen werden ausschließlich lokal in deinem Browser (Web Storage) gespeichert.</p>
+        <div class="stats-footer">
+            <h3>📩 Kontakt & Datenschutz</h3>
+            <p><strong>Kontakt</strong><br>Bei Fragen oder Anregungen wende dich an:<br>Alias: Flux78<br>E-Mail: <a href="mailto:flux78.ferry499@silomails.com">flux78.ferry499@silomails.com</a></p>
+            <p><strong>Datenschutzerklärung</strong><br>Diese Anwendung ist eine rein clientseitige Web-App. Es werden <strong>keine personenbezogenen Daten auf einem Server gespeichert oder erhoben</strong>. Sämtliche Lernfortschritte, Statistiken und Einstellungen werden ausschließlich lokal in deinem Browser (Web Storage) gespeichert.</p>
             <p><strong>Zweck der Datenspeicherung</strong><br>Die lokale Speicherung dient einzig dem Zweck, deinen Lernstand (Punkte, Badges, beantwortete Fragen) über verschiedene Sitzungen hinweg zu erhalten und das adaptive Lernen ("Smart Mode") zu ermöglichen.</p>
             <p><strong>Zustimmung</strong><br>Durch die Nutzung dieser App erklärst du dich mit der lokalen Speicherung deiner Lernfortschritte einverstanden. Du kannst diese Daten jederzeit in den Einstellungen über "Fortschritt zurücksetzen" löschen.</p>
-            <div style="margin-top: 20px; font-size: 0.8em; opacity: 0.7; text-align: center;">
-                <p>Schulische Inhalte orientieren sich am bayerischen <a href="https://www.lehrplanplus.bayern.de/" style="color: var(--primary-color);">LehrplanPLUS</a>.<br>Hintergrundbilder von <a href="https://unsplash.com" target="_blank" style="color: var(--primary-color);">Unsplash</a>.<br>Keine Gewähr für die Richtigkeit der Inhalte.</p>
+            <div class="stats-footer-meta">
+                <p>Schulische Inhalte orientieren sich am bayerischen <a href="https://www.lehrplanplus.bayern.de/">LehrplanPLUS</a>.<br>Hintergrundbilder von <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>.<br>Keine Gewähr für die Richtigkeit der Inhalte.</p>
             </div>
         </div>`;
 
@@ -396,13 +396,31 @@ async function renderStats() {
 
 // ======================= RESET =======================
 
+let resetConfirmTimer = null;
+
 function resetProgressUI() {
-    if (confirm('Wirklich alle Fortschritte in diesem Fach löschen? Das kann nicht rückgängig gemacht werden.')) {
-        resetProgress();
-        updateStatsBar();
-        renderDashboard();
-        alert('Fortschritt zurückgesetzt!');
+    const btn = document.getElementById('reset-progress-btn');
+    if (btn && !btn.classList.contains('confirming')) {
+        btn.classList.add('confirming');
+        btn.textContent = '⚠️ Wirklich zurücksetzen? (nochmal klicken)';
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+            btn.classList.remove('confirming');
+            btn.textContent = '🗑️ Aktuelles Fach zurücksetzen';
+        }, 4000);
+        return;
     }
+
+    clearTimeout(resetConfirmTimer);
+    if (btn) {
+        btn.classList.remove('confirming');
+        btn.textContent = '🗑️ Aktuelles Fach zurücksetzen';
+    }
+    resetProgress();
+    updateStatsBar();
+    renderDashboard();
+    if (typeof setSettingsOpen === 'function') setSettingsOpen(false);
+    showToast('Fortschritt für dieses Fach zurückgesetzt.', 'success');
 }
 
 // ======================= INIT =======================
@@ -423,6 +441,7 @@ async function init() {
     updateSettingsUI();
 
     applyTheme();
+    if (typeof initDesktopProgress === 'function') initDesktopProgress();
 
     if (typeof setupA11yKeyboardNav === 'function') setupA11yKeyboardNav();
 }
