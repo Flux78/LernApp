@@ -30,9 +30,9 @@ window.__subjectData_bio_8g_index = {
         }
     },
     "questionCounts": {
-        "zellen": 60,
-        "organe": 60,
-        "stoffwechsel": 60,
-        "nerven": 60
+        "zellen": 50,
+        "organe": 50,
+        "stoffwechsel": 50,
+        "nerven": 50
     }
 };
