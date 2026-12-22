@@ -19,14 +19,14 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 ## 📂 Fächerübersicht
 
 ```
-📚 LernApp -- 7.198 Fragen in 47 Fächern und Fragebereichen
+📚 LernApp -- 7.229 Fragen in 47 Fächern und Fragebereichen
 │
 ├── 🏫 6. Klasse Realschule (6r)
-│   ├── 🇬🇧 Englisch         (eng_6r)    485 Fr.
+│   ├── 🇬🇧 Englisch         (eng_6r)    484 Fr.
 │   ├── 🔢 Mathematik        (math_6r)   189 Fr.
 │   ├── 📖 Deutsch           (de_6r)     197 Fr.
-│   ├── 🏛️ Geschichte        (hist_6r)   160 Fr.
-│   └── 🌍 Geographie        (geo_6r)    266 Fr.
+│   ├── 🏛️ Geschichte        (hist_6r)   200 Fr.
+│   └── 🌍 Geographie        (geo_6r)    300 Fr.
 │
 ├── 🏫 7. Klasse Realschule (7r)
 │   ├── 🇬🇧 Englisch         (eng_7r)    215 Fr.
@@ -52,13 +52,13 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │   ├── ⚛️ Physik            (phys_8g)   123 Fr.
 │   ├── 🇬🇧 Englisch         (eng_8g)    202 Fr.
 │   ├── 🔢 Mathematik        (math_8g)   118 Fr.
-│   ├── 🧬 Biologie          (bio_8g)    240 Fr.
+│   ├── 🧬 Biologie          (bio_8g)    200 Fr.
 │   └── 🏛️ Latein            (lat_8g)    301 Fr.
 │
 ├── 🏫 9. Klasse Gymnasium (9g)
 │   ├── 🇬🇧 Englisch         (eng_9g)    295 Fr.
 │   ├── 🔢 Mathematik        (math_9g)   290 Fr.
-│   ├── 📖 Deutsch           (de_9g)     225 Fr.
+│   ├── 📖 Deutsch           (de_9g)     223 Fr.
 │   ├── ⚛️ Physik            (phys_9g)   271 Fr.
 │   ├── 🧬 Biologie          (bio_9g)    283 Fr.
 │   ├── 🧪 Chemie            (chem_9g)   184 Fr.

@@ -47,7 +47,7 @@ window.__subjectData_eng_7r_grammar = [
     { id: "q46", question: "You ____ tell anyone our secret. Promise!", answers: ["don't have to", "mustn't", "needn't", "can't"], correct: 1, hint: "'Mustn't' means it is forbidden.", stats: { correct: 0, total: 0, difficulty: 1.0 } },
     { id: "q47", question: "I ____ (never / be) to Scotland. Have you?", answers: ["was never", "have never been", "am never", "never went"], correct: 1, hint: "Present Perfect for life experiences.", stats: { correct: 0, total: 0, difficulty: 1.0 } },
     { id: "q48", question: "There ____ some milk in the fridge.", answers: ["is", "are", "have", "has"], correct: 0, hint: "'Milk' is uncountable.", stats: { correct: 0, total: 0, difficulty: 1.0 } },
-    { id: "q49", question: "How ____ apples do we need?", answers: ["much", "many", "a lot", "some"], correct: 1, hint: "'Apples' is countable.", stats: { correct: 0, total: 0, difficulty: 1.0 } },
+    { id: "q49", question: "How ____ apples do we need?", answers: ["much", "many", "a lot", "some"], correct: 1, hint: "'Apples' are countable.", stats: { correct: 0, total: 0, difficulty: 1.0 } },
     { id: "q50", question: "She is ____ as her sister.", answers: ["as tall", "so tall", "taller", "more tall"], correct: 0, hint: "Comparison with 'as...as'.", stats: { correct: 0, total: 0, difficulty: 1.0 } },
     { id: "q51", question: "He hurt ____ while playing football.", answers: ["him", "his", "himself", "he"], correct: 2, hint: "Reflexive pronoun for 'he'.", stats: { correct: 0, total: 0, difficulty: 1.0 } },
     { id: "q52", question: "____ you like some tea?", answers: ["Would", "Do", "Are", "Have"], correct: 0, hint: "Polite offer with 'would'.", stats: { correct: 0, total: 0, difficulty: 1.0 } },
