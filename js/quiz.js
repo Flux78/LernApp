@@ -23,7 +23,7 @@ async function startQuizSession(category, difficulty) {
             await Promise.all(categories.map(key => loadCategoryQuestions(registry, key)));
         } catch (e) {
             console.error('Fehler beim Laden von Quizfragen:', e);
-            if (state === activeState) alert('Die Quizfragen konnten nicht geladen werden.');
+            if (state === activeState) showToast('Die Quizfragen konnten nicht geladen werden.', 'error', 5000);
             return;
         }
     }
@@ -97,7 +97,7 @@ function nextQuestion() {
         pool = pool.filter(q => unlockedIDs.has(`${q.category}:${q.data.id}`));
 
         if (pool.length === 0) {
-            alert("Du hast noch keine Fragen für Minecraft freigeschaltet. Lerne erst in den anderen Fächern weiter!");
+            showToast('Du hast noch keine Fragen für Minecraft freigeschaltet. Lerne erst in den anderen Fächern weiter!', 'warning');
             endSession();
             return;
         }
@@ -178,6 +178,10 @@ function renderQuestion() {
     const percent = Math.min(state.sessionCount * 10, 100);
     progressFill.style.width = `${percent}%`;
     progressFill.parentElement.setAttribute('aria-valuenow', percent);
+    const progressText = document.getElementById('session-progress-text');
+    if (progressText) {
+        progressText.textContent = `Frage ${state.sessionCount + 1}`;
+    }
 
     const hint = document.getElementById('question-context');
     hint.open = false;
@@ -378,9 +382,12 @@ function checkAnswer(el, selected, correct) {
     const skipBtn = document.getElementById('skip-btn');
     if (skipBtn) skipBtn.classList.add('hidden');
 
-    // A11y: Screenreader-Ansage und Fokus auf Weiter-Button
+    // A11y: Screenreader-Ansage, Feedback sichtbar machen und Fokus auf Weiter-Button
     if (typeof announceToScreenReader === 'function') announceToScreenReader(a11yMsg);
-    nextBtn.focus();
+    if (fb && typeof fb.scrollIntoView === 'function') {
+        fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    nextBtn.focus({ preventScroll: true });
 
     updateStatsBar();
     saveState();
@@ -389,7 +396,7 @@ function checkAnswer(el, selected, correct) {
 function showQuestionLoading() {
     const questionText = document.getElementById('question-text');
     if (questionText) {
-        questionText.innerHTML = '<div class="loading-spinner"></div><p style="text-align:center;margin-top:10px;">Lade Fragen...</p>';
+        questionText.innerHTML = '<div class="loading-spinner"></div><p class="question-loading-text">Lade Fragen...</p>';
     }
     const grid = document.getElementById('options-grid');
     if (grid) {
