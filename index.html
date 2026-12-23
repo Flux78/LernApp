@@ -547,9 +547,19 @@
             transition: width 0.3s;
         }
 
+        .progress-fill.neutral { background: #94a3b8; }
         .progress-fill.low { background: var(--error); }
         .progress-fill.mid { background: var(--warning); }
         .progress-fill.high { background: var(--success); }
+
+        .tense-accuracy.neutral { color: var(--text-light); }
+        .tense-accuracy.low { color: #b91c1c; }
+        .tense-accuracy.mid { color: #b45309; }
+        .tense-accuracy.high { color: #047857; }
+
+        [data-theme="dark"] .tense-accuracy.low { color: var(--error); }
+        [data-theme="dark"] .tense-accuracy.mid { color: var(--warning); }
+        [data-theme="dark"] .tense-accuracy.high { color: var(--success); }
 
         .tense-stats {
             display: flex;
@@ -1176,9 +1186,37 @@
         }
 
         .stats-category-rate {
-            color: var(--cat-color, var(--primary-color));
             font-weight: 700;
         }
+
+        .problem-item {
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .problem-item.low {
+            background: rgba(var(--error-rgb), 0.06);
+            border-left: 3px solid var(--error);
+        }
+
+        .problem-item.mid {
+            background: rgba(var(--warning-rgb), 0.08);
+            border-left: 3px solid var(--warning);
+        }
+
+        .problem-rate {
+            font-weight: bold;
+        }
+
+        .problem-rate.low { color: #b91c1c; }
+        .problem-rate.mid { color: #b45309; }
+
+        [data-theme="dark"] .problem-rate.low { color: var(--error); }
+        [data-theme="dark"] .problem-rate.mid { color: var(--warning); }
 
         .stats-category-meta {
             font-size: 0.85em;

@@ -4,7 +4,7 @@ window.__subjectData_geo_9g_index = {
     "color": "#22c55e",
     "description": "Geographie 9. Klasse Gymnasium",
     "categories": {
-        "disparitaeten": { "name": "Globale Disparitäten", "icon": "🌐", "color": "#ef4444", "desc": "Entwicklungsunterschiede weltweit" },
+        "disparitaeten": { "name": "Globale Disparitäten", "icon": "🌐", "color": "#0d9488", "desc": "Entwicklungsunterschiede weltweit" },
         "entwicklung": { "name": "Entwicklungsgeographie", "icon": "📈", "color": "#f59e0b", "desc": "Entwicklungsländer, Nachhaltigkeit" },
         "deutschland": { "name": "Deutschland", "icon": "🇩🇪", "color": "#3b82f6", "desc": "Wirtschaftsräume, Strukturwandel" }
     },
