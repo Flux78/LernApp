@@ -1,12 +1,12 @@
 # Dokumentation: Multi-Subject Master
 
 ## 1. Anwendungsbeschreibung
-Der **Multi-Subject Master** ist eine adaptive Lern-App für die 6.–8. Klasse der bayerischen Realschule und die 8.–10. Klasse des bayerischen Gymnasiums. Sie enthält **7.198 Fragen in 47 Fächern und Fragebereichen**.
+Der **Multi-Subject Master** ist eine adaptive Lern-App für die 6.–8. Klasse der bayerischen Realschule und die 8.–10. Klasse des bayerischen Gymnasiums. Sie enthält **7.454 Fragen in 47 Fächern und Fragebereichen**.
 
 Kernaspekte der Anwendung sind:
 - **Adaptivität:** Ein "Smart Mode" passt die Fragenhäufigkeit an den Lernerfolg des Nutzers an.
 - **Gamification:** Belohnungssysteme durch Badges, Streak-Counter und ein spezielles Minecraft-Unlock-System.
-- **Breites Wissen:** Der klassenstufenunabhängige Bereich "Allgemeinwissen" ergänzt die schulischen Inhalte mit 165 Fragen zu Welt, Natur, Kultur und Technik.
+- **Breites Wissen:** Der klassenstufenunabhängige Bereich "Allgemeinwissen" ergänzt die schulischen Inhalte mit 390 Fragen in sieben Kategorien: Welt, Natur, Kultur, Technik, Mensch & Alltag, Wirtschaft & Gesellschaft sowie Weltall & Raumfahrt.
 - **Latein-Auffrischung:** Alle 618 Lateinfragen aus 8G, 9G und 10G stehen direkt neben Minecraft zur Wiederholung bereit.
 - **Mathe-Grundwissen:** 150 Aufgaben zu Rechenfertigkeiten, Termen, Prozenten, Zuordnungen, Geometrie, Daten und linearen Funktionen lassen sich klassenübergreifend gemischt oder nach Thema üben.
 - **Persistenz:** Lokale Speicherung aller Fortschritte ohne Notwendigkeit einer Datenbank-Anbindung.

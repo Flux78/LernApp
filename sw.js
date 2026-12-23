@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lernapp-v21';
+const CACHE_NAME = 'lernapp-v22';
 const scope = new URL(self.registration.scope);
 const indexUrl = new URL('index.html', scope);
 const subjectsUrl = new URL('subjects/', scope).href;
