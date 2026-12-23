@@ -2,6 +2,15 @@
 // LERNAPP - UI-Funktionen
 // ============================================
 
+function escapeHtml(text) {
+    return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 function showToast(message, type = 'info', duration = 3500) {
     const container = document.getElementById('toast-container');
     if (!container) {
@@ -19,10 +28,7 @@ function showToast(message, type = 'info', duration = 3500) {
 }
 
 function initDesktopProgress() {
-    const details = document.getElementById('study-progress');
-    if (details && window.matchMedia('(min-width: 900px)').matches) {
-        details.open = true;
-    }
+    // Keep progress summary collapsed by default so topic cards remain visible above the fold.
 }
 
 function showPanel(id) {
@@ -119,7 +125,10 @@ function renderSchoolSelector() {
 
         const choices = document.createElement('div');
         choices.className = 'school-choices';
-        Object.entries(gradeRegistry).filter(([, grade]) => grade.school === school).forEach(([grade, info]) => {
+        Object.entries(gradeRegistry)
+            .filter(([, grade]) => grade.school === school)
+            .sort(([a], [b]) => parseInt(b, 10) - parseInt(a, 10))
+            .forEach(([grade, info]) => {
             const group = document.createElement('fieldset');
             const title = document.createElement('legend');
             title.textContent = info.label;
@@ -179,9 +188,10 @@ function updateSchoolSelector() {
 
 function updateTabVisibility() {
     const statsTab = document.getElementById('tab-stats');
-    if (!statsTab) return;
+    const awInfo = document.getElementById('aw-info-footer');
     const showStats = state.grade !== 'aw';
-    statsTab.style.display = showStats ? '' : 'none';
+    if (statsTab) statsTab.style.display = showStats ? '' : 'none';
+    if (awInfo) awInfo.hidden = showStats;
     if (!showStats) {
         const statsPanel = document.getElementById('stats');
         if (statsPanel && statsPanel.classList.contains('active')) {

@@ -106,13 +106,14 @@ function renderDashboard() {
             else { textAccuracyClass = 'low'; textBadgeClass = 'practice'; textBadgeText = 'Üben!'; }
         }
 
-        const textCard = document.createElement('div');
+        const textCard = document.createElement('button');
+        textCard.type = 'button';
         textCard.className = 'tense-card';
         textCard.style.borderLeft = `4px solid ${textAufgabenData.color}`;
         textCard.innerHTML = `
             <div class="vocab-icon" style="font-size: 1.8em;">${textAufgabenData.icon}</div>
-            <h3><span aria-hidden="true">✨</span> [${subjectAbbr}] ${textAufgabenData.name}</h3>
-            <div class="tense-desc">${textAufgabenData.desc}</div>
+            <h3><span aria-hidden="true">✨</span> [${escapeHtml(subjectAbbr)}] ${escapeHtml(textAufgabenData.name)}</h3>
+            <div class="tense-desc">${escapeHtml(textAufgabenData.desc)}</div>
             <div class="progress-section">
                 <div class="progress-header"><span>Genauigkeit</span><span>${textRate}%</span></div>
                 <div class="progress-bar"><div class="progress-fill ${textAccuracyClass}" style="width: ${textRate}%"></div></div>
@@ -148,12 +149,14 @@ function renderDashboard() {
         const unlockedInThisCat = unlockedPerCategory[key] || 0;
         const isCategoryLocked = currentSubject === MC_KEY && unlockedInThisCat === 0;
 
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.type = 'button';
         card.className = 'tense-card';
         if (isCategoryLocked) {
             card.style.opacity = '0.6';
             card.style.filter = 'grayscale(0.5)';
             card.title = "Noch keine Fragen in dieser Kategorie freigeschaltet.";
+            card.setAttribute('aria-disabled', 'true');
         }
         card.style.borderLeft = `4px solid ${category.color}`;
 
@@ -167,8 +170,8 @@ function renderDashboard() {
 
         card.innerHTML = `
             <div class="vocab-icon">${category.icon}</div>
-            <h3>[${subjectAbbr}] ${category.name}</h3>
-            <div class="tense-desc">${category.desc}</div>
+            <h3>[${escapeHtml(subjectAbbr)}] ${escapeHtml(category.name)}</h3>
+            <div class="tense-desc">${escapeHtml(category.desc)}</div>
             ${unlockedDisplay}
             <div class="progress-section">
                 <div class="progress-header"><span>Genauigkeit</span><span>${rate}%</span></div>
@@ -326,10 +329,10 @@ async function renderStats() {
             <div class="dist-container">
                 <div style="font-size: 0.9em; margin-bottom: 10px; font-weight: bold;">Fragen-Verteilung</div>
                 <div class="dist-bar">
-                    <div class="dist-segment hard" style="width: ${getPerc(dist.hard)}%" title="Schwer üben" onclick="startDifficultySession('hard')"></div>
-                    <div class="dist-segment medium" style="width: ${getPerc(dist.medium)}%" title="Mittel üben" onclick="startDifficultySession('medium')"></div>
-                    <div class="dist-segment easy" style="width: ${getPerc(dist.easy)}%" title="Leicht üben" onclick="startDifficultySession('easy')"></div>
-                    <div class="dist-segment unplayed" style="width: ${getPerc(dist.unplayed)}%" title="Neue Fragen üben" onclick="startDifficultySession('unplayed')"></div>
+                    <button type="button" class="dist-segment hard" style="width: ${getPerc(dist.hard)}%" title="Schwer üben" aria-label="Schwere Fragen üben (${dist.hard})" onclick="startDifficultySession('hard')"></button>
+                    <button type="button" class="dist-segment medium" style="width: ${getPerc(dist.medium)}%" title="Mittel üben" aria-label="Mittlere Fragen üben (${dist.medium})" onclick="startDifficultySession('medium')"></button>
+                    <button type="button" class="dist-segment easy" style="width: ${getPerc(dist.easy)}%" title="Leicht üben" aria-label="Leichte Fragen üben (${dist.easy})" onclick="startDifficultySession('easy')"></button>
+                    <button type="button" class="dist-segment unplayed" style="width: ${getPerc(dist.unplayed)}%" title="Neue Fragen üben" aria-label="Neue Fragen üben (${dist.unplayed})" onclick="startDifficultySession('unplayed')"></button>
                 </div>
                 <div class="dist-legend">
                     <div class="dist-legend-item"><span class="dot" style="background: var(--error)"></span><span>Schwer (≥ 1.5): ${dist.hard}</span></div>
@@ -348,8 +351,8 @@ async function renderStats() {
                     ${problemQuestions.map(q => `
                         <div style="padding: 10px; background: rgba(var(--error-rgb), 0.05); border-radius: 8px; border-left: 3px solid var(--error); display: flex; justify-content: space-between; align-items: center; gap: 10px;">
                             <div style="flex: 1; text-align: left;">
-                                <div style="font-size: 0.9em; font-weight: bold;">${q.text}</div>
-                                <div style="font-size: 0.75em; opacity: 0.7;">Kategorie: ${q.catName}</div>
+                                <div style="font-size: 0.9em; font-weight: bold;">${escapeHtml(q.text)}</div>
+                                <div style="font-size: 0.75em; opacity: 0.7;">Kategorie: ${escapeHtml(q.catName)}</div>
                             </div>
                             <div style="text-align: right; min-width: 80px;">
                                 <div style="font-weight: bold; color: var(--error);">${Math.round(q.rate)}%</div>

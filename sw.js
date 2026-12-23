@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lernapp-v22';
+const CACHE_NAME = 'lernapp-v23';
 const scope = new URL(self.registration.scope);
 const indexUrl = new URL('index.html', scope);
 const subjectsUrl = new URL('subjects/', scope).href;
@@ -64,18 +64,23 @@ self.addEventListener('fetch', event => {
     } else if (url.href.startsWith(subjectsUrl)) {
         event.respondWith((async () => {
             const cache = await caches.open(CACHE_NAME);
-            let response;
-            try {
-                response = await fetch(event.request, { cache: 'no-cache' });
-            } catch (error) {
-                const cached = await cache.match(event.request);
-                if (cached) return cached;
-                throw error;
+            const cached = await cache.match(event.request);
+            const networkUpdate = fetch(event.request)
+                .then(async response => {
+                    if (response.ok) {
+                        await cache.put(event.request, response.clone()).catch(error => console.warn('LernApp: Quizdaten konnten nicht gecacht werden.', error));
+                    }
+                    return response;
+                })
+                .catch(error => {
+                    if (cached) return cached;
+                    throw error;
+                });
+            if (cached) {
+                event.waitUntil(networkUpdate.catch(() => {}));
+                return cached;
             }
-            if (response.ok) {
-                await cache.put(event.request, response.clone()).catch(error => console.warn('LernApp: Quizdaten konnten nicht gecacht werden.', error));
-            }
-            return response;
+            return networkUpdate;
         })());
     }
 });

@@ -44,8 +44,8 @@ function renderBadges() {
         div.className = `badge-item ${unlocked ? 'unlocked' : ''}`;
         div.innerHTML = `
             <div class="badge-emoji">${badge.emoji}</div>
-            <div class="badge-name">${badge.name}</div>
-            <div style="font-size: 0.75em; color: var(--text-light); margin-top: 5px;">${badge.desc}</div>
+            <div class="badge-name">${escapeHtml(badge.name)}</div>
+            <div style="font-size: 0.75em; color: var(--text-light); margin-top: 5px;">${escapeHtml(badge.desc)}</div>
         `;
         grid.appendChild(div);
     });
