@@ -298,10 +298,13 @@ async function renderStats() {
 
     const getPerc = (val) => dist.totalCount ? (val / dist.totalCount * 100).toFixed(1) : 0;
     const grade = gradeRegistry[state.grade];
+    const isSchoolSubject = Boolean(grade?.school) && currentSubject !== MC_KEY;
     const isRealschuleGrade = isRealschule(state.grade);
     const gradeColor = isRealschuleGrade ? 'var(--success)' : 'var(--secondary-color)';
 
-    let html = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
+    let html = '';
+    if (isSchoolSubject) {
+        html += `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
             <div class="stat-card ${currentGradeSummary.isMastered ? 'mastery-glow' : ''}" style="border-top: 4px solid ${gradeColor}; text-align: left; padding: 15px; position: relative;">
                 ${currentGradeSummary.isMastered ? '<div style="position: absolute; top: -10px; right: -10px; font-size: 1.5em;">👑</div>' : ''}
                 <div style="font-weight: bold; margin-bottom: 5px; opacity: 0.7; font-size: 0.85em;">
@@ -314,9 +317,11 @@ async function renderStats() {
         </div>
 
         <h3 style="margin: 25px 0 15px;">🏆 Erfolge</h3>
-        <div id="badges-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 30px;"></div>
+        <div id="badges-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 30px;"></div>`;
+    }
 
-        <h3 style="margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">Details: ${subjData.name}</h3>
+    html += `
+        <h3 style="margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px;">Details: ${escapeHtml(subjData.name)}</h3>
 
         <div class="stat-card" style="margin-bottom: 20px;">
             <div style="font-size: 1.2em; margin-bottom: 10px;">📊 Gesamtbilanz - ${subjData.name}</div>
@@ -394,7 +399,7 @@ async function renderStats() {
         </div>`;
 
     container.innerHTML = html;
-    renderBadges();
+    if (isSchoolSubject) renderBadges();
 }
 
 // ======================= RESET =======================

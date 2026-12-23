@@ -188,16 +188,7 @@ function updateSchoolSelector() {
 
 function updateTabVisibility() {
     const statsTab = document.getElementById('tab-stats');
-    const awInfo = document.getElementById('aw-info-footer');
-    const showStats = state.grade !== 'aw';
-    if (statsTab) statsTab.style.display = showStats ? '' : 'none';
-    if (awInfo) awInfo.hidden = showStats;
-    if (!showStats) {
-        const statsPanel = document.getElementById('stats');
-        if (statsPanel && statsPanel.classList.contains('active')) {
-            showPanel('dashboard');
-        }
-    }
+    if (statsTab) statsTab.style.display = '';
 }
 
 function updateSubjectUI() {
