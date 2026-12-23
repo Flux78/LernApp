@@ -59,10 +59,32 @@ function migrateLegacyKeys() {
 }
 
 function mergeSafeState(parsed) {
-    const safeKeys = ['points', 'streak', 'maxStreak', 'total', 'correct',
-        'smartMode', 'confetti', 'darkMode', 'categories',
-        'subjectStats', 'sessionCount', 'lastDifficulty', 'showSkipButton'];
-    safeKeys.forEach(k => { if (k in parsed) state[k] = parsed[k]; });
+    if (!parsed || typeof parsed !== 'object') return;
+    const numericKeys = ['points', 'streak', 'maxStreak', 'total', 'correct', 'sessionCount', 'lastDifficulty'];
+    numericKeys.forEach(k => {
+        if (k in parsed && typeof parsed[k] === 'number' && Number.isFinite(parsed[k])) {
+            state[k] = parsed[k];
+        }
+    });
+    const boolKeys = ['smartMode', 'confetti', 'darkMode', 'showSkipButton'];
+    boolKeys.forEach(k => {
+        if (k in parsed && typeof parsed[k] === 'boolean') state[k] = parsed[k];
+    });
+    if (parsed.categories && typeof parsed.categories === 'object' && !Array.isArray(parsed.categories)) {
+        const cleanCategories = {};
+        Object.entries(parsed.categories).forEach(([key, val]) => {
+            if (val && typeof val === 'object') {
+                cleanCategories[key] = {
+                    correct: Number.isFinite(val.correct) ? val.correct : 0,
+                    total: Number.isFinite(val.total) ? val.total : 0
+                };
+            }
+        });
+        state.categories = cleanCategories;
+    }
+    if (parsed.subjectStats && typeof parsed.subjectStats === 'object' && !Array.isArray(parsed.subjectStats)) {
+        state.subjectStats = parsed.subjectStats;
+    }
     migrateQuestionProgress(parsed);
 }
 

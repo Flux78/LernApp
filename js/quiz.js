@@ -126,10 +126,10 @@ function nextQuestion() {
         }
     }
 
-    let questionObj;
+    let questionObj = null;
     if (state.smartMode) {
-        let weightedPool = [];
-        pool.forEach(q => {
+        let totalWeight = 0;
+        const weights = pool.map(q => {
             const stats = getQuestionStats(q.category, q.data);
             const diff = stats.difficulty ?? 1.0;
 
@@ -143,12 +143,20 @@ function nextQuestion() {
                 if (diff <= 0.5) weight *= 3;
                 else if (diff >= 1.5) weight *= 0.5;
             }
-
-            for (let i = 0; i < weight; i++) {
-                weightedPool.push(q);
-            }
+            totalWeight += weight;
+            return weight;
         });
-        questionObj = weightedPool.length > 0 ? weightedPool[Math.floor(Math.random() * weightedPool.length)] : null;
+        if (totalWeight > 0) {
+            let pick = Math.random() * totalWeight;
+            for (let i = 0; i < pool.length; i++) {
+                pick -= weights[i];
+                if (pick <= 0) {
+                    questionObj = pool[i];
+                    break;
+                }
+            }
+            questionObj ??= pool[pool.length - 1];
+        }
     } else {
         questionObj = pool[Math.floor(Math.random() * pool.length)];
     }
@@ -180,7 +188,7 @@ function renderQuestion() {
     progressFill.parentElement.setAttribute('aria-valuenow', percent);
     const progressText = document.getElementById('session-progress-text');
     if (progressText) {
-        progressText.textContent = `Frage ${state.sessionCount + 1}`;
+        progressText.textContent = `Frage ${state.sessionCount}`;
     }
 
     const hint = document.getElementById('question-context');
@@ -190,7 +198,7 @@ function renderQuestion() {
     if (currentSubject === MATH_BASICS_KEY) {
         renderMathText(hintText, data.hint || '');
     } else {
-        hintText.innerHTML = data.hint || '';
+        hintText.textContent = data.hint || '';
     }
 
     if (data.mode) {
@@ -239,12 +247,11 @@ function renderQuestionByMode(data, mode) {
     }
 
     const questionElement = document.getElementById('question-text');
+    const formatted = questionText.replace(/ \| /g, '\n');
     if (currentSubject === MATH_BASICS_KEY) {
-        renderMathText(questionElement, questionText.replace(/ \| /g, '\n'));
+        renderMathText(questionElement, formatted);
     } else {
-        questionElement.innerHTML = questionText
-            .replace(/\n\n/g, '<div style="margin-bottom: 8px;"></div>')
-            .replace(/ \| /g, '<div style="margin-bottom: 4px;"></div>');
+        questionElement.textContent = formatted;
     }
 
     renderAnswerOptions(answerOptions, data.correct ?? 0);
@@ -295,16 +302,31 @@ function renderAnswerOptions(options, correctIndex) {
 
     const grid = document.getElementById('options-grid');
     grid.innerHTML = '';
+    const useTwoColumns = shuffled.length === 4 && shuffled.every(opt => opt.length <= 55);
+    grid.classList.toggle('two-col', useTwoColumns);
 
-    shuffled.forEach(opt => {
+    shuffled.forEach((opt, index) => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'option-btn';
         btn.dataset.answer = opt;
-        if (currentSubject === MATH_BASICS_KEY) {
-            renderMathText(btn, opt);
-        } else {
-            btn.textContent = opt;
+
+        if (index < 4) {
+            const keyHint = document.createElement('span');
+            keyHint.className = 'kb-hint option-kb-hint';
+            keyHint.setAttribute('aria-hidden', 'true');
+            keyHint.textContent = `${index + 1}`;
+            btn.appendChild(keyHint);
         }
+
+        const label = document.createElement('span');
+        label.className = 'option-label';
+        if (currentSubject === MATH_BASICS_KEY) {
+            renderMathText(label, opt);
+        } else {
+            label.textContent = opt;
+        }
+        btn.appendChild(label);
         btn.onclick = () => checkAnswer(btn, opt, correct);
         grid.appendChild(btn);
     });
@@ -366,13 +388,13 @@ function checkAnswer(el, selected, correct) {
 
         fb.className = 'feedback-area show wrong';
         title.textContent = '❌ Fast!';
+        const solution = document.createElement('strong');
         if (currentSubject === MATH_BASICS_KEY) {
-            const solution = document.createElement('strong');
             renderMathText(solution, correct);
-            text.replaceChildren('Richtig: ', solution);
         } else {
-            text.innerHTML = `Richtig: <strong>${correct}</strong>`;
+            solution.textContent = correct;
         }
+        text.replaceChildren('Richtig: ', solution);
         a11yMsg = `Falsch. Die richtige Antwort ist: ${correct}.`;
     }
 
