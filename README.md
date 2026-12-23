@@ -19,7 +19,7 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 ## 📂 Fächerübersicht
 
 ```
-📚 LernApp -- 7.229 Fragen in 47 Fächern und Fragebereichen
+📚 LernApp -- 7.454 Fragen in 47 Fächern und Fragebereichen
 │
 ├── 🏫 6. Klasse Realschule (6r)
 │   ├── 🇬🇧 Englisch         (eng_6r)    484 Fr.
@@ -79,7 +79,7 @@ Eine adaptive Lern-Anwendung für Schüler in Bayern, speziell entwickelt für d
 │
 ├── ⛏️ Minecraft-Bonus (mc)             181 Fr.
 ├── 🔢 Mathe-Grundwissen (math_basics)  150 Fr.
-└── 🧠 Allgemeinwissen (aw)             165 Fr.
+└── 🧠 Allgemeinwissen (aw)             390 Fr.
 ```
 
 Werken orientiert sich als Profilfach der Wahlpflichtfächergruppe IIIb an den bayerischen Fachlehrplänen für [Jahrgangsstufe 7](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/werken) und [Jahrgangsstufe 8](https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/werken).
