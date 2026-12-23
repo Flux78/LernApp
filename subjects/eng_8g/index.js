@@ -7,7 +7,7 @@ window.__subjectData_eng_8g_index = {
         "usa": {
             "name": "USA Regions & History",
             "icon": "🗺️",
-            "color": "#ef4444",
+            "color": "#0d9488",
             "desc": "Landmarks, States and basic history"
         },
         "usa_culture": {

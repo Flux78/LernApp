@@ -7,7 +7,7 @@ window.__subjectData_phys_7r_index = {
         "elektrizitaet": { "name": "Elektrizität", "icon": "⚡", "color": "#f59e0b", "desc": "Stromkreise, Spannung, Stromstärke" },
         "optik": { "name": "Optik", "icon": "👓", "color": "#3b82f6", "desc": "Licht, Schatten, Spiegel" },
         "akustik": { "name": "Akustik", "icon": "🔊", "color": "#ec4899", "desc": "Schall, Ton, Lärm" },
-        "magnetismus": { "name": "Magnetismus", "icon": "🧲", "color": "#ef4444", "desc": "Magnete, Magnetfeld, Kompass" },
+        "magnetismus": { "name": "Magnetismus", "icon": "🧲", "color": "#0d9488", "desc": "Magnete, Magnetfeld, Kompass" },
         "textaufgaben_verstehen": { "name": "Textaufgaben verstehen", "icon": "🧠", "color": "#ff6b6b", "desc": "Physik-Textaufgaben verstehen" }
     },
     "questionCounts": { "elektrizitaet": 45, "optik": 45, "akustik": 45, "magnetismus": 45, "textaufgaben_verstehen": 41 }

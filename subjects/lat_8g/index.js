@@ -7,7 +7,7 @@ window.__subjectData_lat_8g_index = {
         "ablabs": {
             "name": "Ablativus Absolutus",
             "icon": "✂️",
-            "color": "#ef4444",
+            "color": "#0d9488",
             "desc": "Erkennen und Übersetzen des AblAbs"
         },
         "geschichte": {

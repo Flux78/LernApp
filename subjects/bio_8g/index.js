@@ -13,7 +13,7 @@ window.__subjectData_bio_8g_index = {
         "organe": {
             "name": "Organe & Kreislauf",
             "icon": "❤️",
-            "color": "#ef4444",
+            "color": "#0d9488",
             "desc": "Herz, Lunge und Blut"
         },
         "stoffwechsel": {

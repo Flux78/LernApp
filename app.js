@@ -36,6 +36,20 @@ async function switchSubject(subjectKey, grade = subjectKey === MC_KEY ? state.g
 
 // ======================= DASHBOARD =======================
 
+function getAccuracyStatus(correct, total) {
+    const rate = total > 0 ? Math.round((correct / total) * 100) : 0;
+    if (total < 5) {
+        return { rate, accuracyClass: 'neutral', badgeClass: 'neutral', badgeText: 'Neu' };
+    }
+    if (rate >= 80) {
+        return { rate, accuracyClass: 'high', badgeClass: 'mastered', badgeText: 'Meister!' };
+    }
+    if (rate >= 60) {
+        return { rate, accuracyClass: 'mid', badgeClass: 'neutral', badgeText: 'OK' };
+    }
+    return { rate, accuracyClass: 'low', badgeClass: 'practice', badgeText: 'Üben!' };
+}
+
 function renderDashboard() {
     const grid = document.getElementById('category-grid');
     if (!grid) return;
@@ -91,20 +105,10 @@ function renderDashboard() {
     if (subjData.categories.textaufgaben_verstehen) {
         const textAufgabenData = subjData.categories.textaufgaben_verstehen;
         const textStats = state.categories.textaufgaben_verstehen || { correct: 0, total: 0 };
-        const textRate = textStats.total > 0 ? Math.round(textStats.correct / textStats.total * 100) : 0;
+        const { rate: textRate, accuracyClass: textAccuracyClass, badgeClass: textBadgeClass, badgeText: textBadgeText } = getAccuracyStatus(textStats.correct, textStats.total);
 
         const textTotalAvail = (subjData.questionCounts && subjData.questionCounts.textaufgaben_verstehen)
             ? subjData.questionCounts.textaufgaben_verstehen : 0;
-
-        let textAccuracyClass = 'low';
-        let textBadgeClass = 'neutral';
-        let textBadgeText = 'Neu';
-
-        if (textStats.total >= 5) {
-            if (textRate >= 80) { textAccuracyClass = 'high'; textBadgeClass = 'mastered'; textBadgeText = 'Meister!'; }
-            else if (textRate >= 60) { textAccuracyClass = 'mid'; textBadgeClass = 'neutral'; textBadgeText = 'OK'; }
-            else { textAccuracyClass = 'low'; textBadgeClass = 'practice'; textBadgeText = 'Üben!'; }
-        }
 
         const textCard = document.createElement('button');
         textCard.type = 'button';
@@ -134,17 +138,7 @@ function renderDashboard() {
         const stats = state.categories[key] || { correct: 0, total: 0 };
         const totalAvail = (subjData.questionCounts && subjData.questionCounts[key])
             ? subjData.questionCounts[key] : 0;
-        const rate = stats.total > 0 ? Math.round(stats.correct / stats.total * 100) : 0;
-
-        let accuracyClass = 'low';
-        let badgeClass = 'neutral';
-        let badgeText = 'Neu';
-
-        if (stats.total >= 5) {
-            if (rate >= 80) { accuracyClass = 'high'; badgeClass = 'mastered'; badgeText = 'Meister!'; }
-            else if (rate >= 60) { accuracyClass = 'mid'; badgeClass = 'neutral'; badgeText = 'OK'; }
-            else { accuracyClass = 'low'; badgeClass = 'practice'; badgeText = 'Üben!'; }
-        }
+        const { rate, accuracyClass, badgeClass, badgeText } = getAccuracyStatus(stats.correct, stats.total);
 
         const unlockedInThisCat = unlockedPerCategory[key] || 0;
         const isCategoryLocked = currentSubject === MC_KEY && unlockedInThisCat === 0;
@@ -293,8 +287,11 @@ async function renderStats() {
     });
 
     const problemQuestions = allAttemptedQuestions
+        .filter(q => q.correct < q.total)
         .sort((a, b) => a.rate - b.rate || b.total - a.total)
         .slice(0, 5);
+
+    const overallStatus = getAccuracyStatus(state.correct, state.total);
 
     const getPerc = (val) => dist.totalCount ? (val / dist.totalCount * 100).toFixed(1) : 0;
     const grade = gradeRegistry[state.grade];
@@ -328,7 +325,7 @@ async function renderStats() {
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
                 <div><div style="font-size: 1.5em; font-weight: bold; color: var(--primary-color)">${state.total}</div><div style="font-size: 0.85em; color: var(--text-light)">Antworten</div></div>
                 <div><div style="font-size: 1.5em; font-weight: bold; color: var(--success)">${state.correct}</div><div style="font-size: 0.85em; color: var(--text-light)">Richtig</div></div>
-                <div><div style="font-size: 1.5em; font-weight: bold; color: var(--warning)">${rate}%</div><div style="font-size: 0.85em; color: var(--text-light)">Quote</div></div>
+                <div><div class="tense-accuracy ${overallStatus.accuracyClass}" style="font-size: 1.5em; font-weight: bold;">${rate}%</div><div style="font-size: 0.85em; color: var(--text-light)">Quote</div></div>
             </div>
 
             <div class="dist-container">
@@ -353,18 +350,20 @@ async function renderStats() {
             <h3 style="margin: 25px 0 15px;">⚠️ Top 5 Problemfragen</h3>
             <div class="stat-card" style="padding: 10px; margin-bottom: 20px;">
                 <div style="display: flex; flex-direction: column; gap: 8px;">
-                    ${problemQuestions.map(q => `
-                        <div style="padding: 10px; background: rgba(var(--error-rgb), 0.05); border-radius: 8px; border-left: 3px solid var(--error); display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                    ${problemQuestions.map(q => {
+                        const statusClass = q.rate < 60 ? 'low' : 'mid';
+                        return `
+                        <div class="problem-item ${statusClass}">
                             <div style="flex: 1; text-align: left;">
                                 <div style="font-size: 0.9em; font-weight: bold;">${escapeHtml(q.text)}</div>
                                 <div style="font-size: 0.75em; opacity: 0.7;">Kategorie: ${escapeHtml(q.catName)}</div>
                             </div>
                             <div style="text-align: right; min-width: 80px;">
-                                <div style="font-weight: bold; color: var(--error);">${Math.round(q.rate)}%</div>
+                                <div class="problem-rate ${statusClass}">${Math.round(q.rate)}%</div>
                                 <div style="font-size: 0.7em; opacity: 0.6;">(${q.correct}/${q.total} richtig)</div>
                             </div>
-                        </div>
-                    `).join('')}
+                        </div>`;
+                    }).join('')}
                 </div>
             </div>`;
     }
@@ -373,15 +372,16 @@ async function renderStats() {
 
     Object.entries(subjData.categories).forEach(([key, category]) => {
         const stats = state.categories[key] || { correct: 0, total: 0 };
-        const cRate = stats.total > 0 ? Math.round(stats.correct / stats.total * 100) : 0;
+        const { rate: cRate, accuracyClass: cAccuracyClass } = getAccuracyStatus(stats.correct, stats.total);
         const categoryTotalQuestions = statsRegistry.questionsCache[key]?.length ?? subjData.questionCounts?.[key] ?? 0;
 
         html += `
             <div class="stats-category-card" style="--cat-color: ${category.color}">
                 <div class="stats-category-header">
-                    <div><strong>${category.name}</strong></div>
-                    <span class="stats-category-rate">${cRate}%</span>
+                    <div><strong>${escapeHtml(category.name)}</strong></div>
+                    <span class="stats-category-rate tense-accuracy ${cAccuracyClass}">${cRate}%</span>
                 </div>
+                <div class="progress-bar" style="margin-bottom: 8px;"><div class="progress-fill ${cAccuracyClass}" style="width: ${cRate}%"></div></div>
                 <div class="stats-category-meta">${stats.correct}/${stats.total} von ${categoryTotalQuestions} verfügbar</div>
             </div>`;
     });

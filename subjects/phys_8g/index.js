@@ -25,7 +25,7 @@ window.__subjectData_phys_8g_index = {
         "waermelehre": {
             "name": "Wärmelehre",
             "icon": "🔥",
-            "color": "#ef4444",
+            "color": "#0d9488",
             "desc": "Teilchenmodell und Temperatur"
         },
         "textaufgaben_verstehen": {
